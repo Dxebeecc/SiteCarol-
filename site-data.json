@@ -1,0 +1,204 @@
+{
+  "adminPassword": "carol2026",
+  "geral": {
+    "nomeTopo": "Ana Carolina",
+    "whatsapp": "16999999",
+    "whatsappMsgGeral": "Olá! Te conheci no site e gostaria de agendar um horário.",
+    "whatsappMsgRodape": "Olá! Te conheci no site e gostaria de tirar uma dúvida sobre os procedimentos.",
+    "instagramHandle": "@andrade_estetica",
+    "instagramUrl": "https://instagram.com/andrade_estetica",
+    "logoUrl": "https://i.imgur.com/AhNe8Vd.png",
+    "pagamentos": [
+      "teste"
+    ],
+    "horarios": [
+      "Seg a Sex: 09:00 - 18:00",
+      "Sáb: 09:00 - 13:00"
+    ],
+    "copyright": "© 2026 Ana Carolina Andrade."
+  },
+  "promo": {
+    "ativo": false,
+    "texto": "Agenda aberta com condição especial • Ganhe um Spa Labial na Limpeza de Pele!",
+    "botaoTexto": "Quero Aproveitar",
+    "whatsappMsg": "Olá! Vi a promoção no site e gostaria de aproveitar essa condição especial."
+  },
+  "capa": {
+    "linha1": "Pause, respire,",
+    "italico": "cuide-se.",
+    "subtitulo": "Skincare, Limpeza de Pele, Massagem e Epilação",
+    "imagemFundo": "https://i.imgur.com/LGln6Vh.png"
+  },
+  "sobre": {
+    "etiqueta": "Apresentação",
+    "titulo": "Seja muito\nbem-vindo(a)!",
+    "paragrafos": [
+      "O meu nome é Ana Carolina, licenciada em Estética e Cosmética pela Universidade de Araraquara (UNIARA).",
+      "Sou apaixonada por proporcionar bem-estar e autoestima através da estética. O meu objetivo é proporcionar muito mais do que um procedimento estético, mas sim uma experiência única de relaxamento e cuidado."
+    ],
+    "foto": "https://i.imgur.com/TAbxONY.png"
+  },
+  "skincare": {
+    "titulo": "Consultoria de\nSkincare Personalizada",
+    "paragrafos": [
+      "Cada pele é única e merece um cuidado feito sob medida. A consultoria de skincare é um atendimento individualizado que avalia profundamente as necessidades da sua pele, levando em conta fatores como rotina, alimentação, estilo de vida, hábitos, sensibilidade e objetivos estéticos.",
+      "Após esta análise completa, é elaborado um protocolo de cuidados com produtos manipulados personalizados, formulados exclusivamente com ativos específicos para o seu tipo de pele e as suas necessidades reais."
+    ],
+    "foto": "https://i.imgur.com/x5uyJvN.png",
+    "whatsappMsg": "Olá! Te conheci no site e gostaria de agendar uma *Consultoria de Skincare*."
+  },
+  "parallax": {
+    "foto": "https://i.imgur.com/oEOM72a.jpg"
+  },
+  "faciais": [
+    {
+      "id": "fac-1",
+      "titulo": "Limpeza de Pele Personalizada",
+      "subtitulo": "",
+      "etiqueta": "",
+      "destaque": false,
+      "descricao": "Procedimento essencial para remover impurezas, pontos negros e células mortas, deixando a pele mais saudável, macia e iluminada.",
+      "whatsappMsg": "Olá! Te conheci no site e gostaria de agendar uma *Limpeza de Pele*."
+    },
+    {
+      "id": "fac-2",
+      "titulo": "Duo Glow",
+      "subtitulo": "Limpeza + Hidratação Profunda + Spa Labial",
+      "etiqueta": "Protocolo",
+      "destaque": true,
+      "descricao": "Combinação de técnicas para renovação celular, equilíbrio hídrico e estímulo ao viço natural da pele com efeito glow imediato.",
+      "whatsappMsg": "Olá! Te conheci no site e gostaria de agendar o *Protocolo Duo Glow*."
+    },
+    {
+      "id": "fac-3",
+      "titulo": "Hidratação com Fios de Seda",
+      "subtitulo": "",
+      "etiqueta": "",
+      "destaque": false,
+      "descricao": "Tratamento intensivo que une fios de seda e ácido hialurónico para uma hidratação poderosa e toque aveludado.",
+      "whatsappMsg": "Olá! Te conheci no site e gostaria de agendar a *Hidratação com Fios de Seda*."
+    }
+  ],
+  "corporais": [
+    {
+      "id": "corp-1",
+      "titulo": "Ventosaterapia",
+      "paragrafos": [
+        "Técnica terapêutica que estimula a circulação sanguínea, libera toxinas e reequilibra a energia do corpo, promovendo mais vitalidade e bem-estar.",
+        "Além de aliviar tensões musculares e reduzir dores, a ventosaterapia ativa o sistema energético, melhora o fluxo de energia vital e contribui para o relaxamento profundo, elevando sua disposição e autoestima."
+      ],
+      "foto1": "https://i.imgur.com/ziZ5Gun.jpg",
+      "foto2": "https://i.imgur.com/1mzoJyU.jpg",
+      "whatsappMsg": "Olá! Te conheci no site e gostaria de agendar uma sessão de *Ventosaterapia*."
+    },
+    {
+      "id": "corp-2",
+      "titulo": "Ventosaterapia +\nMassagem Terapêutica.",
+      "paragrafos": [
+        "Em minha abordagem terapêutica, combino a ventosaterapia com a massagem para potencializar os benefícios de ambas as técnicas. Durante a aplicação das ventosas, realizo manobras de massagem nos membros inferiores e superiores, proporcionando alívio de dores, redução do cansaço e melhora na circulação sanguínea."
+      ],
+      "foto1": "https://i.imgur.com/fWu3Nwd.jpg",
+      "foto2": "https://i.imgur.com/Y5JL7h0.jpg",
+      "whatsappMsg": "Olá! Te conheci no site e gostaria de agendar *Ventosaterapia + Massagem Terapêutica*."
+    },
+    {
+      "id": "corp-3",
+      "titulo": "Massagem\nRelaxante",
+      "paragrafos": [
+        "Alivia tensões, reduz o estresse e proporciona uma sensação profunda de leveza.",
+        "Com manobras suaves por todo o corpo, estimula a circulação, melhora o sono, diminui a ansiedade e traz equilíbrio físico e emocional.",
+        "Um momento para cuidar de si e restaurar as energias."
+      ],
+      "foto1": "https://i.imgur.com/1TM18q1.jpg",
+      "foto2": "https://i.imgur.com/UZxQsEw.jpg",
+      "whatsappMsg": "Olá! Te conheci no site e gostaria de agendar uma *Massagem Relaxante*."
+    }
+  ],
+  "epilacao": [
+    {
+      "id": "epil-1",
+      "titulo": "Feminina",
+      "paragrafos": [
+        "A epilação com cera é um método eficaz para a remoção dos pelos desde a raiz, proporcionando uma pele mais lisa, macia e com resultado duradouro. Além de reduzir o crescimento dos fios ao longo do tempo, esse procedimento também promove a renovação celular, removendo células mortas e deixando a pele mais saudável."
+      ],
+      "foto1": "https://i.imgur.com/B0YnZh2.jpg",
+      "foto2": "https://i.imgur.com/gM5CSZL.jpg",
+      "whatsappMsg": "Olá! Te conheci no site e gostaria de agendar uma sessão de *Epilação Feminina*."
+    },
+    {
+      "id": "epil-2",
+      "titulo": "Masculina",
+      "paragrafos": [
+        "A epilação com cera é um método eficaz para a remoção dos pelos desde a raiz, proporcionando uma pele mais lisa, macia e com resultado duradouro. Além de reduzir o crescimento dos fios ao longo do tempo, esse procedimento também promove a renovação celular, removendo células mortas e deixando a pele mais saudável."
+      ],
+      "foto1": "https://i.imgur.com/VyOo9mf.jpg",
+      "foto2": "https://i.imgur.com/ihh1JY2.jpg",
+      "whatsappMsg": "Olá! Te conheci no site e gostaria de agendar uma sessão de *Epilação Masculina*."
+    }
+  ],
+  "laser": {
+    "ativo": false,
+    "menuLabel": "Laser",
+    "badge": "Novidade",
+    "eyebrow": "Alta Tecnologia & Conforto",
+    "titulo": "Depilação a Laser",
+    "descricao": "Liberdade e praticidade para a sua rotina com resultados duradouros desde as primeiras sessões. Tecnologia segura, confortável e personalizada para o seu fototipo de pele, reduzindo progressivamente os pelos e evitando foliculite.",
+    "destaques": [
+      "Ponteira resfriada para maior conforto durante a aplicação",
+      "Elimina pelos encravados e melhora a textura da pele",
+      "Protocolos personalizados para áreas faciais e corporais"
+    ],
+    "foto": "https://i.imgur.com/gM5CSZL.jpg",
+    "botaoTexto": "Agendar Avaliação a Laser",
+    "whatsappMsg": "Olá! Vi a novidade de *Depilação a Laser* no site e gostaria de saber mais sobre valores e horários."
+  },
+  "depoimentos": {
+    "ativo": false,
+    "titulo": "O que dizem as clientes",
+    "itens": [
+      {
+        "id": "dep-1",
+        "nome": "Mariana S.",
+        "servico": "Limpeza de Pele & Duo Glow",
+        "texto": "Atendimento impecável! A Ana tem a mão super leve, o ambiente é acolhedor e minha pele saiu iluminada como nunca.",
+        "estrelas": 5
+      },
+      {
+        "id": "dep-2",
+        "nome": "Fernanda R.",
+        "servico": "Massagem Relaxante",
+        "texto": "Muito mais do que uma massagem, é um verdadeiro ritual de paz. Saí completamente renovada e sem dores nas costas.",
+        "estrelas": 5
+      },
+      {
+        "id": "dep-3",
+        "nome": "Camila M.",
+        "servico": "Consultoria de Skincare",
+        "texto": "Finalmente entendi o que minha pele precisava sem gastar à toa. Os manipulados transformaram minha rotina.",
+        "estrelas": 5
+      }
+    ]
+  },
+  "faq": {
+    "ativo": false,
+    "titulo": "Perguntas Frequentes",
+    "itens": [
+      {
+        "id": "faq-1",
+        "pergunta": "Como devo preparar a pele para a Depilação a Laser?",
+        "resposta": "Recomendamos raspar a região com lâmina 1 dia antes da sessão e evitar exposição solar direta na área tratada nos dias que antecedem o procedimento. Não utilize cera ou pinça durante o tratamento."
+      },
+      {
+        "id": "faq-2",
+        "pergunta": "A Consultoria de Skincare inclui os produtos manipulados?",
+        "resposta": "Na consultoria realizamos uma avaliação completa do seu tipo de pele e estilo de vida e elaboramos a prescrição personalizada com os ativos ideais para você manipular na farmácia de sua preferência."
+      },
+      {
+        "id": "faq-3",
+        "pergunta": "Quais são as formas de pagamento e pacotes?",
+        "resposta": "Aceitamos PIX, dinheiro e cartões de crédito e débito. Também oferecemos condições especiais para pacotes de sessões em procedimentos corporais e laser."
+      }
+    ]
+  },
+  "blocosExtras": []
+}
