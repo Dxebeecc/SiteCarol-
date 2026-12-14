@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="pt-PT" class="scroll-smooth">
+<html lang="pt-BR" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- TEXTO: TÍTULO DA ABA DO NAVEGADOR -->
     <title>Ana Carolina Andrade | Estética</title>
-    
+
     <!-- ======================================================= -->
     <!-- OTIMIZAÇÃO DE REDE (Abre as portas para o servidor antes)-->
     <!-- ======================================================= -->
@@ -21,14 +21,14 @@
     <link rel="preload" as="image" href="https://i.imgur.com/LGln6Vh.png">
     <!-- [IMG-SOBRE] FOTO DA ANA CAROLINA -->
     <link rel="preload" as="image" href="https://i.imgur.com/TAbxONY.png">
-    
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
+
     <!-- ======================================================= -->
     <!-- FONTES IMPORTADAS DO GOOGLE                             -->
     <!-- ======================================================= -->
-    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
 
     <script>
         tailwind.config = {
@@ -51,13 +51,13 @@
                     colors: {
                         brand: {
                             // COR BEGE MUITO CLARO (Fundo Principal do site)
-                            light: '#FAF7F2', 
+                            light: '#FAF7F2',
                             // COR BEGE MÉDIO (Fundo secundário, como na Consultoria e Epilação)
-                            nude: '#E8DCCB',  
+                            nude: '#E8DCCB',
                             // COR TERRA/MARROM CLARO (Botões, Linhas e Detalhes em destaque)
-                            earth: '#A68A6B', 
+                            earth: '#A68A6B',
                             // COR MARROM ESCURO (Textos gerais, Títulos principais e Rodapé)
-                            dark: '#4A3B2C',  
+                            dark: '#4A3B2C',
                         }
                     }
                 }
@@ -67,94 +67,181 @@
 
     <style>
         html {
-            scroll-padding-top: 90px; 
+            scroll-padding-top: 115px;
         }
-        /* COR DE FUNDO DE SEGURANÇA DA CAPA (Caso a imagem demore a carregar) */
+        /* COR DE FUNDO DE SEGURANÇA DA CAPA */
         body {
-            background-color: #FAF7F2; 
+            background-color: #FAF7F2;
         }
         .hero-section {
-            background-color: #FAF7F2; 
+            background-color: #FAF7F2;
         }
-        /* Efeito Nuvem da Foto da Ana Carolina */
+        /* Efeito Nuvem da Foto da Ana Carolina (Preservado 100%) */
         .profile-img {
             -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 70%, rgba(0,0,0,0) 100%);
             mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 70%, rgba(0,0,0,0) 100%);
         }
+        /* Otimização GPU extrema para o Parallax sem engasgos no celular */
+        .parallax-gpu {
+            will-change: transform;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            transform: translate3d(0, 0, 0);
+        }
+        /* Acordeão suave do FAQ */
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease, opacity 0.3s ease;
+            opacity: 0;
+        }
+        .faq-item.open .faq-answer {
+            max-height: 500px;
+            opacity: 1;
+        }
+        .faq-item.open .faq-chevron {
+            transform: rotate(180deg);
+        }
+        /* Interruptor estilo iOS para o Painel Administrativo */
+        .ios-switch {
+            position: relative;
+            display: inline-block;
+            width: 48px;
+            height: 26px;
+            flex-shrink: 0;
+        }
+        .ios-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .ios-slider {
+            position: absolute;
+            cursor: pointer;
+            inset: 0;
+            background-color: #D6C7B2;
+            transition: 0.3s;
+            border-radius: 9999px;
+        }
+        .ios-slider:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: 0.3s;
+            border-radius: 50%;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.18);
+        }
+        .ios-switch input:checked + .ios-slider {
+            background-color: #A68A6B;
+        }
+        .ios-switch input:checked + .ios-slider:before {
+            transform: translateX(22px);
+        }
+        /* Barra de rolagem discreta dentro do painel */
+        .admin-scroll::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .admin-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .admin-scroll::-webkit-scrollbar-thumb {
+            background: rgba(166, 138, 107, 0.35);
+            border-radius: 9999px;
+        }
     </style>
 </head>
-<!-- COR BEGE CLARO PARA O FUNDO GERAL DA PÁGINA (bg-brand-light) E LETRA MARROM ESCURO (text-brand-dark) -->
 <body class="bg-brand-light text-brand-dark font-sans antialiased selection:bg-brand-earth selection:text-white">
 
     <!-- ======================================================= -->
-    <!-- CABEÇALHO DO SITE (Header / Menu de Navegação)          -->
+    <!-- CONTAINER FIXO DO TOPO: FAIXA DE PROMOÇÃO + CABEÇALHO   -->
     <!-- ======================================================= -->
-    <header id="main-header" class="fixed w-full z-50 py-6 transition-all duration-500 bg-transparent border-b border-transparent">
-        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
-            
-            <!-- TEXTOS E LINKS DO MENU PRINCIPAL (Para Computador) -->
-            <nav class="hidden lg:flex flex-1 justify-start space-x-8 text-[11px] font-bold tracking-[0.2em] uppercase text-brand-dark/80">
-                <a href="#sobre" class="hover:text-brand-earth transition-colors">Sobre</a>
-                <a href="#faciais" class="hover:text-brand-earth transition-colors">Faciais</a>
-                <a href="#corporais" class="hover:text-brand-earth transition-colors">Corporais</a>
-                <a href="#epilacao" class="hover:text-brand-earth transition-colors">Epilação</a>
-            </nav>
-            
-            <a href="#" class="flex-shrink-0 flex items-center justify-center min-w-[200px]">
-                <!-- TEXTO: NOME NO TOPO (Aparece quando a tela está lá em cima) -->
-                <h1 id="logo-text" class="font-sans-alt font-medium text-xl md:text-2xl tracking-widest text-brand-dark transition-all duration-300 uppercase">Ana Carolina</h1>
-                
-                <!-- [LOGO] IMAGEM DA ASSINATURA NO CABEÇALHO (Aparece ao rolar a página) -->
-                <img id="logo-img" src="https://i.imgur.com/AhNe8Vd.png" alt="Assinatura Andrade Estética" loading="lazy" class="h-10 mix-blend-multiply hidden transition-all duration-300">
-            </a>
-            
-            <!-- BOTÃO AGENDAR (CABEÇALHO) -->
-            <div class="flex-1 flex justify-end items-center gap-4">
-                <!-- LINK WHATSAPP GERAL (Cabeçalho) -->
-                <a href="https://wa.me/5516999999999?text=Ol%C3%A1!%20Te%20conheci%20no%20site%20e%20gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank" class="hidden md:inline-block border border-brand-earth text-brand-earth px-8 py-2.5 rounded-full text-[11px] font-bold tracking-[0.2em] uppercase hover:bg-brand-earth hover:text-white transition-colors duration-300">
-                    Agendar Horário
+    <div id="top-fixed-wrapper" class="fixed top-0 left-0 w-full z-50">
+
+        <!-- [RESERVA 1] FAIXA DE PROMOÇÃO RELÂMPAGO (Oculta por padrão - Liga/Desliga no Admin) -->
+        <div id="promo-banner" class="hidden bg-brand-dark text-brand-light px-4 py-2.5 text-center border-b border-brand-earth/30">
+            <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs">
+                <span id="promo-text" class="font-light tracking-wide"></span>
+                <a id="promo-cta" href="#" target="_blank" class="inline-flex items-center gap-1 bg-brand-earth text-white px-3.5 py-1 rounded-full text-[10px] font-bold tracking-[0.15em] uppercase hover:bg-white hover:text-brand-dark transition-colors">
+                    <span id="promo-cta-label">Aproveitar</span>
+                    <i data-feather="arrow-right" class="w-3 h-3"></i>
                 </a>
-                <button id="mobile-menu-btn" class="lg:hidden text-brand-dark hover:text-brand-earth transition-colors" aria-label="Menu">
-                    <i data-feather="menu"></i>
-                </button>
             </div>
         </div>
 
-        <!-- TEXTOS E LINKS DO MENU PARA CELULARES -->
-        <div id="mobile-menu" class="hidden lg:hidden absolute w-full left-0 top-full bg-brand-light/95 backdrop-blur-md border-t border-brand-nude/50 flex flex-col items-center py-8 space-y-6 shadow-xl">
-            <a href="#sobre" class="mobile-link text-sm font-bold tracking-[0.2em] uppercase text-brand-dark/80 hover:text-brand-earth">Sobre</a>
-            <a href="#faciais" class="mobile-link text-sm font-bold tracking-[0.2em] uppercase text-brand-dark/80 hover:text-brand-earth">Faciais</a>
-            <a href="#corporais" class="mobile-link text-sm font-bold tracking-[0.2em] uppercase text-brand-dark/80 hover:text-brand-earth">Corporais</a>
-            <a href="#epilacao" class="mobile-link text-sm font-bold tracking-[0.2em] uppercase text-brand-dark/80 hover:text-brand-earth">Epilação</a>
-            <!-- LINK WHATSAPP GERAL (Menu Mobile) -->
-            <a href="https://wa.me/5516999999999?text=Ol%C3%A1!%20Te%20conheci%20no%20site%20e%20gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank" class="mobile-link text-sm font-bold tracking-[0.2em] uppercase text-brand-earth hover:text-brand-dark mt-4">Agendar Horário</a>
-        </div>
-    </header>
+        <!-- CABEÇALHO DO SITE (Header / Menu de Navegação) -->
+        <header id="main-header" class="w-full py-6 transition-all duration-500 bg-transparent border-b border-transparent">
+            <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+
+                <!-- TEXTOS E LINKS DO MENU PRINCIPAL (Para Computador - Dinâmico) -->
+                <nav id="desktop-nav" class="hidden lg:flex flex-1 justify-start space-x-7 text-[11px] font-bold tracking-[0.2em] uppercase text-brand-dark/80">
+                    <a href="#sobre" class="hover:text-brand-earth transition-colors">Sobre</a>
+                    <a href="#faciais" class="hover:text-brand-earth transition-colors">Faciais</a>
+                    <a href="#corporais" class="hover:text-brand-earth transition-colors">Corporais</a>
+                    <a href="#epilacao" class="hover:text-brand-earth transition-colors">Epilação</a>
+                    <a id="nav-laser-desktop" href="#laser" class="hidden hover:text-brand-earth transition-colors text-brand-earth">Laser</a>
+                </nav>
+
+                <a href="#" class="flex-shrink-0 flex items-center justify-center min-w-[200px]">
+                    <!-- TEXTO: NOME NO TOPO (Aparece quando a tela está lá em cima) -->
+                    <h1 id="logo-text" class="font-sans-alt font-medium text-xl md:text-2xl tracking-widest text-brand-dark transition-all duration-300 uppercase">Ana Carolina</h1>
+
+                    <!-- [LOGO] IMAGEM DA ASSINATURA NO CABEÇALHO (Aparece ao rolar a página) -->
+                    <img id="logo-img" src="https://i.imgur.com/AhNe8Vd.png" alt="Assinatura Andrade Estética" loading="lazy" class="h-10 mix-blend-multiply hidden transition-all duration-300">
+                </a>
+
+                <!-- BOTÃO AGENDAR (CABEÇALHO) -->
+                <div class="flex-1 flex justify-end items-center gap-4">
+                    <a id="header-wa-btn" href="https://wa.me/5516999999999?text=Ol%C3%A1!%20Te%20conheci%20no%20site%20e%20gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank" class="hidden md:inline-block border border-brand-earth text-brand-earth px-8 py-2.5 rounded-full text-[11px] font-bold tracking-[0.2em] uppercase hover:bg-brand-earth hover:text-white transition-colors duration-300">
+                        Agendar Horário
+                    </a>
+                    <button id="mobile-menu-btn" class="lg:hidden text-brand-dark hover:text-brand-earth transition-colors" aria-label="Menu">
+                        <i data-feather="menu"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- TEXTOS E LINKS DO MENU PARA CELULARES -->
+            <div id="mobile-menu" class="hidden lg:hidden absolute w-full left-0 top-full bg-brand-light/95 backdrop-blur-md border-t border-brand-nude/50 flex flex-col items-center py-8 space-y-6 shadow-xl">
+                <a href="#sobre" class="mobile-link text-sm font-bold tracking-[0.2em] uppercase text-brand-dark/80 hover:text-brand-earth">Sobre</a>
+                <a href="#faciais" class="mobile-link text-sm font-bold tracking-[0.2em] uppercase text-brand-dark/80 hover:text-brand-earth">Faciais</a>
+                <a href="#corporais" class="mobile-link text-sm font-bold tracking-[0.2em] uppercase text-brand-dark/80 hover:text-brand-earth">Corporais</a>
+                <a href="#epilacao" class="mobile-link text-sm font-bold tracking-[0.2em] uppercase text-brand-dark/80 hover:text-brand-earth">Epilação</a>
+                <a id="nav-laser-mobile" href="#laser" class="hidden mobile-link text-sm font-bold tracking-[0.2em] uppercase text-brand-earth hover:text-brand-dark">Laser</a>
+                <a id="mobile-wa-btn" href="https://wa.me/5516999999999?text=Ol%C3%A1!%20Te%20conheci%20no%20site%20e%20gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank" class="mobile-link text-sm font-bold tracking-[0.2em] uppercase text-brand-earth hover:text-brand-dark mt-4">Agendar Horário</a>
+            </div>
+        </header>
+    </div>
 
     <!-- ======================================================= -->
     <!-- SECÇÃO 1: CAPA INICIAL DO SITE (Hero Section)           -->
     <!-- ======================================================= -->
     <section class="hero-section relative h-screen flex flex-col items-center justify-start pt-36 md:pt-40 overflow-hidden">
-        
+
         <!-- [IMG-CAPA] IMAGEM DE FUNDO DA CAPA INICIAL (Frascos) -->
-        <img src="https://i.imgur.com/LGln6Vh.png" alt="Fundo Capa" fetchpriority="high" decoding="sync" class="absolute inset-0 w-full h-full object-cover object-bottom mix-blend-multiply opacity-95 z-0">
-        
+        <img id="hero-bg-img" src="https://i.imgur.com/LGln6Vh.png" alt="Fundo Capa" fetchpriority="high" decoding="sync" class="absolute inset-0 w-full h-full object-cover object-bottom mix-blend-multiply opacity-95 z-0">
+
         <div class="relative z-10 text-center px-6 flex flex-col items-center w-full mt-4 md:mt-8">
-            
+
             <!-- TEXTO: FRASE DE IMPACTO PRINCIPAL DA CAPA -->
             <h2 class="font-sans-alt font-light text-4xl md:text-5xl lg:text-6xl text-brand-dark leading-tight tracking-[0.05em] md:tracking-[0.1em] mb-4">
-                Pause, respire, <br> <i class="font-serif italic font-normal tracking-normal text-5xl md:text-6xl lg:text-7xl">cuide-se.</i>
+                <span id="hero-title-line1">Pause, respire,</span> <br>
+                <i id="hero-title-italic" class="font-serif italic font-normal tracking-normal text-5xl md:text-6xl lg:text-7xl">cuide-se.</i>
             </h2>
-            
+
             <!-- TEXTO: SUBTÍTULO DA CAPA (Lista de Serviços) -->
-            <p class="text-[9px] md:text-xs font-semibold tracking-[0.2em] md:tracking-[0.3em] text-brand-earth uppercase max-w-2xl text-center mb-8 md:mb-12 mt-4">
+            <p id="hero-subtitle" class="text-[9px] md:text-xs font-semibold tracking-[0.2em] md:tracking-[0.3em] text-brand-earth uppercase max-w-2xl text-center mb-8 md:mb-12 mt-4">
                 Skincare, Limpeza de Pele, Massagem e Epilação
             </p>
-            
+
             <!-- [LOGO] IMAGEM DA ASSINATURA NO CENTRO DA CAPA -->
             <div class="flex items-center justify-center gap-4 opacity-80 mb-16 md:mb-20">
                 <div class="w-12 h-[1px] bg-brand-dark/20 hidden md:block"></div>
-                <img src="https://i.imgur.com/AhNe8Vd.png" alt="Assinatura Andrade Estética" fetchpriority="high" class="h-10 md:h-14 mix-blend-multiply">
+                <img id="hero-logo-img" src="https://i.imgur.com/AhNe8Vd.png" alt="Assinatura Andrade Estética" fetchpriority="high" class="h-10 md:h-14 mix-blend-multiply">
                 <div class="w-12 h-[1px] bg-brand-dark/20 hidden md:block"></div>
             </div>
         </div>
@@ -169,51 +256,49 @@
 
     <!-- ======================================================= -->
     <!-- SECÇÃO 2: SOBRE MIM (Apresentação)                      -->
-    <!-- COR DE FUNDO DESTA SECÇÃO: BRANCO (bg-white)            -->
     <!-- ======================================================= -->
     <section id="sobre" class="py-16 md:py-24 bg-white relative">
         <div class="max-w-5xl mx-auto px-6 flex flex-col md:flex-row items-center gap-12">
-            
+
             <div class="md:w-1/2 flex justify-center min-h-[300px]">
                 <!-- [IMG-SOBRE] FOTO DA ANA CAROLINA (Efeito Nuvem/Sem Fundo) -->
-                <img src="https://i.imgur.com/TAbxONY.png" alt="Ana Carolina Andrade" fetchpriority="high" decoding="async" class="w-full max-w-[450px] h-auto object-contain profile-img">
+                <img id="sobre-img" src="https://i.imgur.com/TAbxONY.png" alt="Ana Carolina Andrade" fetchpriority="high" decoding="async" class="w-full max-w-[450px] h-auto object-contain profile-img">
             </div>
-            
+
             <div class="md:w-1/2 space-y-6">
-                <!-- TEXTOS DA SECÇÃO: SOBRE MIM -->
-                <span class="text-brand-earth text-sm font-bold tracking-widest uppercase">Apresentação</span>
-                <h3 class="font-serif text-3xl md:text-4xl text-brand-dark leading-snug">Seja muito <br>bem-vindo(a)!</h3>
-                <p class="font-light leading-relaxed text-brand-dark/80">O meu nome é Ana Carolina, licenciada em Estética e Cosmética pela Universidade de Araraquara (UNIARA).</p>
-                <p class="font-light leading-relaxed text-brand-dark/80">Sou apaixonada por proporcionar bem-estar e autoestima através da estética. O meu objetivo é proporcionar muito mais do que um procedimento estético, mas sim uma experiência única de relaxamento e cuidado.</p>
+                <span id="sobre-badge" class="text-brand-earth text-sm font-bold tracking-widest uppercase">Apresentação</span>
+                <h3 id="sobre-title" class="font-serif text-3xl md:text-4xl text-brand-dark leading-snug">Seja muito <br>bem-vindo(a)!</h3>
+                <div id="sobre-paragraphs" class="space-y-4">
+                    <p class="font-light leading-relaxed text-brand-dark/80">O meu nome é Ana Carolina, licenciada em Estética e Cosmética pela Universidade de Araraquara (UNIARA).</p>
+                    <p class="font-light leading-relaxed text-brand-dark/80">Sou apaixonada por proporcionar bem-estar e autoestima através da estética. O meu objetivo é proporcionar muito mais do que um procedimento estético, mas sim uma experiência única de relaxamento e cuidado.</p>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- ======================================================= -->
     <!-- SECÇÃO 3: CONSULTORIA DE SKINCARE                       -->
-    <!-- COR DE FUNDO DESTA SECÇÃO: BEGE MÉDIO (bg-brand-nude)   -->
     <!-- ======================================================= -->
-    <section class="py-12 md:py-20 bg-brand-nude/20">
+    <section id="consultoria" class="py-12 md:py-20 bg-brand-nude/20">
         <div class="max-w-5xl mx-auto px-6 flex flex-col md:flex-row-reverse items-center gap-8 md:gap-12">
-            
+
             <div class="md:w-1/2">
                 <!-- [IMG-SKINCARE] IMAGEM DOS FRASCOS DE CONSULTORIA -->
-                <img src="https://i.imgur.com/x5uyJvN.png" alt="Consultoria de Skincare" loading="lazy" decoding="async" class="w-full h-64 md:h-[400px] object-cover object-bottom rounded-lg shadow-lg">
+                <img id="skincare-img" src="https://i.imgur.com/x5uyJvN.png" alt="Consultoria de Skincare" loading="lazy" decoding="async" class="w-full h-64 md:h-[400px] object-cover object-bottom rounded-lg shadow-lg">
             </div>
-            
+
             <div class="md:w-1/2 space-y-6 relative">
-                <!-- [LOGO] IMAGEM DA ASSINATURA PEQUENA ACIMA DO TÍTULO -->
                 <div class="mb-4">
-                    <img src="https://i.imgur.com/AhNe8Vd.png" alt="Assinatura Andrade Estética" loading="lazy" class="h-8 opacity-40 mix-blend-multiply">
+                    <img id="skincare-logo" src="https://i.imgur.com/AhNe8Vd.png" alt="Assinatura Andrade Estética" loading="lazy" class="h-8 opacity-40 mix-blend-multiply">
                 </div>
-                
-                <!-- TEXTOS DA SECÇÃO: CONSULTORIA -->
-                <h3 class="font-serif text-3xl md:text-4xl text-brand-dark leading-tight">Consultoria de <br>Skincare Personalizada</h3>
-                <p class="font-light text-brand-dark/80 text-sm text-justify">Cada pele é única e merece um cuidado feito sob medida. A consultoria de skincare é um atendimento individualizado que avalia profundamente as necessidades da sua pele, levando em conta fatores como rotina, alimentação, estilo de vida, hábitos, sensibilidade e objetivos estéticos.</p>
-                <p class="font-light text-brand-dark/80 text-sm text-justify">Após esta análise completa, é elaborado um protocolo de cuidados com produtos manipulados personalizados, formulados exclusivamente com ativos específicos para o seu tipo de pele e as suas necessidades reais.</p>
-                
-                <!-- LINK WHATSAPP (BOTÃO DA CONSULTORIA) -->
-                <a href="https://wa.me/5516999999999?text=Ol%C3%A1!%20Te%20conheci%20no%20site%20e%20gostaria%20de%20agendar%20uma%20*Consultoria%20de%20Skincare*." target="_blank" class="text-brand-earth font-bold text-sm tracking-wider uppercase hover:text-brand-dark mt-6 inline-flex items-center">
+
+                <h3 id="skincare-title" class="font-serif text-3xl md:text-4xl text-brand-dark leading-tight">Consultoria de <br>Skincare Personalizada</h3>
+                <div id="skincare-paragraphs" class="space-y-4">
+                    <p class="font-light text-brand-dark/80 text-sm text-justify">Cada pele é única e merece um cuidado feito sob medida. A consultoria de skincare é um atendimento individualizado que avalia profundamente as necessidades da sua pele, levando em conta fatores como rotina, alimentação, estilo de vida, hábitos, sensibilidade e objetivos estéticos.</p>
+                    <p class="font-light text-brand-dark/80 text-sm text-justify">Após esta análise completa, é elaborado um protocolo de cuidados com produtos manipulados personalizados, formulados exclusivamente com ativos específicos para o seu tipo de pele e as suas necessidades reais.</p>
+                </div>
+
+                <a id="skincare-wa-btn" href="https://wa.me/5516999999999?text=Ol%C3%A1!%20Te%20conheci%20no%20site%20e%20gostaria%20de%20agendar%20uma%20*Consultoria%20de%20Skincare*." target="_blank" class="text-brand-earth font-bold text-sm tracking-wider uppercase hover:text-brand-dark mt-6 inline-flex items-center">
                     Agendar Consultoria <i data-feather="arrow-right" class="w-4 h-4 ml-1"></i>
                 </a>
             </div>
@@ -221,318 +306,2048 @@
     </section>
 
     <!-- ======================================================= -->
-    <!-- SECÇÃO 4: TRATAMENTOS FACIAIS                           -->
-    <!-- COR DE FUNDO DESTA SECÇÃO: BEGE CLARO (bg-brand-light)  -->
+    <!-- SECÇÃO 4: TRATAMENTOS FACIAIS (Lista Dinâmica Nível 2)  -->
     <!-- ======================================================= -->
     <section id="faciais" class="py-24 bg-brand-light">
         <div class="max-w-6xl mx-auto px-6">
-            
+
             <div class="text-center mb-16">
-                <!-- TEXTO: TÍTULO GERAL DOS TRATAMENTOS FACIAIS -->
-                <h3 class="font-serif text-3xl text-brand-dark mb-4">Tratamentos Faciais</h3>
+                <h3 id="faciais-section-title" class="font-serif text-3xl text-brand-dark mb-4">Tratamentos Faciais</h3>
                 <div class="w-16 h-[1px] bg-brand-earth mx-auto"></div>
             </div>
-            
-            <div class="grid md:grid-cols-3 gap-8">
-                <!-- ================= PROCEDIMENTO FACIAL 1 ================= -->
-                <!-- COR DE FUNDO DO CARTÃO: BRANCO (bg-white) -->
-                <div class="bg-white p-8 shadow-sm border border-brand-nude/30 rounded-sm flex flex-col h-full relative">
-                    <!-- TEXTO: TÍTULO E DESCRIÇÃO (LIMPEZA DE PELE) -->
-                    <h4 class="font-serif text-2xl text-brand-dark mb-4">Limpeza de Pele Personalizada</h4>
-                    <p class="font-light text-brand-dark/80 text-sm mb-4 flex-grow">Procedimento essencial para remover impurezas, pontos negros e células mortas, deixando a pele mais saudável, macia e iluminada.</p>
-                    <!-- LINK WHATSAPP DA LIMPEZA DE PELE -->
-                    <a href="https://wa.me/5516999999999?text=Ol%C3%A1!%20Te%20conheci%20no%20site%20e%20gostaria%20de%20agendar%20uma%20*Limpeza%20de%20Pele*." target="_blank" class="text-brand-earth font-bold text-xs tracking-wider uppercase hover:text-brand-dark inline-flex items-center mb-6">Agendar <i data-feather="arrow-right" class="w-4 h-4 ml-1"></i></a>
-                </div>
-                
-                <!-- ================= PROCEDIMENTO FACIAL 2 (DESTAQUE) ================= -->
-                <!-- COR DE FUNDO DO CARTÃO: MARROM ESCURO (bg-brand-dark) E LETRA BRANCA -->
-                <div class="bg-brand-dark p-8 shadow-lg rounded-sm flex flex-col h-full transform md:-translate-y-4 relative">
-                    <div class="text-brand-earth text-xs font-bold tracking-widest uppercase mb-1">Protocolo</div>
-                    <!-- TEXTO: TÍTULO E DESCRIÇÃO (DUO GLOW) -->
-                    <h4 class="font-serif text-3xl text-brand-light mb-1">Duo Glow</h4>
-                    <p class="text-brand-nude text-sm font-medium mb-6 italic">Limpeza + Hidratação Profunda + Spa Labial</p>
-                    <p class="font-light text-brand-light/80 text-sm mb-6 flex-grow">Combinação de técnicas para renovação celular, equilíbrio hídrico e estímulo ao viço natural da pele com efeito glow imediato.</p>
-                    <!-- LINK WHATSAPP DO DUO GLOW -->
-                    <a href="https://wa.me/5516999999999?text=Ol%C3%A1!%20Te%20conheci%20no%20site%20e%20gostaria%20de%20agendar%20o%20*Protocolo%20Duo%20Glow*." target="_blank" class="text-brand-earth font-bold text-xs tracking-wider uppercase hover:text-white inline-flex items-center mb-6">Agendar <i data-feather="arrow-right" class="w-4 h-4 ml-1"></i></a>
-                </div>
-                
-                <!-- ================= PROCEDIMENTO FACIAL 3 ================= -->
-                <!-- COR DE FUNDO DO CARTÃO: BRANCO (bg-white) -->
-                <div class="bg-white p-8 shadow-sm border border-brand-nude/30 rounded-sm flex flex-col h-full relative">
-                    <!-- TEXTO: TÍTULO E DESCRIÇÃO (FIOS DE SEDA) -->
-                    <h4 class="font-serif text-2xl text-brand-dark mb-4">Hidratação com Fios de Seda</h4>
-                    <p class="font-light text-brand-dark/80 text-sm mb-6 flex-grow">Tratamento intensivo que une fios de seda e ácido hialurónico para uma hidratação poderosa e toque aveludado.</p>
-                    <!-- LINK WHATSAPP DOS FIOS DE SEDA -->
-                    <a href="https://wa.me/5516999999999?text=Ol%C3%A1!%20Te%20conheci%20no%20site%20e%20gostaria%20de%20agendar%20a%20*Hidrata%C3%A7%C3%A3o%20com%20Fios%20de%20Seda*." target="_blank" class="text-brand-earth font-bold text-xs tracking-wider uppercase hover:text-brand-dark inline-flex items-center mb-6">Agendar <i data-feather="arrow-right" class="w-4 h-4 ml-1"></i></a>
-                </div>
-            </div>
+
+            <!-- Container preenchido dinamicamente (preserva os 3 originais + permite adicionar novos) -->
+            <div id="faciais-grid" class="grid md:grid-cols-3 gap-8"></div>
         </div>
     </section>
 
     <!-- ======================================================= -->
-    <!-- SECÇÃO 5: DIVISOR PARALLAX (Imagem Gigante Animada)     -->
+    <!-- SECÇÃO 5: DIVISOR PARALLAX (Otimizado GPU 60/120fps)    -->
     <!-- ======================================================= -->
     <section id="parallax-section" class="relative min-h-[400px] md:min-h-[500px] lg:h-[65vh] overflow-hidden flex items-center justify-center bg-brand-dark">
-        
+
         <!-- [IMG-PARALLAX] IMAGEM DE FUNDO DO PARALLAX -->
-        <img id="parallax-img" src="https://i.imgur.com/oEOM72a.jpg" alt="Fundo Parallax" loading="lazy" decoding="async" class="absolute top-[-20%] left-0 w-full h-[150%] object-cover object-center z-0 will-change-transform transform-gpu">
-        
-        <div class="absolute inset-0 bg-brand-dark/60 mix-blend-multiply z-10"></div>
-        
+        <img id="parallax-img" src="https://i.imgur.com/oEOM72a.jpg" alt="Fundo Parallax" loading="lazy" decoding="async" class="absolute top-[-22%] left-0 w-full h-[144%] object-cover object-center z-0 parallax-gpu">
+
+        <!-- IMPORTANTE: Removido mix-blend-multiply que travava a GPU do iOS/Android durante o scroll! Substituído por véu quente equivalente -->
+        <div class="absolute inset-0 bg-[#3B2E22]/60 z-10 pointer-events-none"></div>
+
         <div class="relative z-20 text-center px-6 flex flex-col items-center justify-center">
-             <!-- [LOGO] IMAGEM DA ASSINATURA EM CIMA DO PARALLAX -->
-             <img src="https://i.imgur.com/AhNe8Vd.png" alt="Assinatura" loading="lazy" class="h-20 md:h-32 opacity-80 brightness-0 invert">
+             <img id="parallax-logo" src="https://i.imgur.com/AhNe8Vd.png" alt="Assinatura" loading="lazy" class="h-20 md:h-32 opacity-85 brightness-0 invert">
         </div>
     </section>
 
     <!-- ======================================================= -->
-    <!-- SECÇÃO 6: BEM-ESTAR & CORPORAL                          -->
-    <!-- COR DE FUNDO DESTA SECÇÃO: BRANCO (bg-white)            -->
+    <!-- [RESERVA 3] DEPOIMENTOS / PROVA SOCIAL (Oculta/Toggle)  -->
+    <!-- ======================================================= -->
+    <section id="depoimentos" class="hidden py-20 bg-brand-light border-b border-brand-nude/40">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-14">
+                <span class="text-brand-earth text-xs font-bold tracking-[0.25em] uppercase">Experiências Reais</span>
+                <h3 id="depoimentos-section-title" class="font-serif text-3xl text-brand-dark mt-2 mb-4">O que dizem as clientes</h3>
+                <div class="w-16 h-[1px] bg-brand-earth mx-auto"></div>
+            </div>
+            <div id="depoimentos-grid" class="grid md:grid-cols-3 gap-8"></div>
+        </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- SECÇÃO 6: BEM-ESTAR & CORPORAL (Lista Dinâmica Nível 2) -->
     <!-- ======================================================= -->
     <section id="corporais" class="py-24 bg-white">
         <div class="max-w-5xl mx-auto px-6">
-            
+
             <div class="text-center mb-20">
-                <!-- TEXTO: TÍTULO GERAL DOS CORPORAIS -->
-                <h3 class="font-serif text-3xl text-brand-dark mb-4">Bem-Estar & Corporal</h3>
+                <h3 id="corporais-section-title" class="font-serif text-3xl text-brand-dark mb-4">Bem-Estar & Corporal</h3>
                 <div class="w-16 h-[1px] bg-brand-earth mx-auto"></div>
             </div>
-            
-            <div class="space-y-24">
-                <!-- ================= VENTOSATERAPIA ================= -->
-                <div class="flex flex-col md:flex-row gap-10 items-center">
-                    <div class="md:w-1/2 relative grid grid-cols-2 gap-4">
-                        <!-- [IMG-VENTOSA-1] FOTO 1 DA VENTOSA -->
-                        <img src="https://i.imgur.com/ziZ5Gun.jpg" alt="Ventosaterapia" loading="lazy" decoding="async" class="w-full h-64 object-cover rounded-sm shadow-md">
-                        <!-- [IMG-VENTOSA-2] FOTO 2 DA VENTOSA -->
-                        <img src="https://i.imgur.com/1mzoJyU.jpg" alt="Aplicação de Ventosas" loading="lazy" decoding="async" class="w-full h-64 object-cover rounded-sm shadow-md mt-8">
-                    </div>
-                    <div class="md:w-1/2">
-                        <!-- TEXTO E DESCRIÇÃO: VENTOSATERAPIA -->
-                        <h4 class="font-serif text-3xl text-brand-dark mb-4">Ventosaterapia</h4>
-                        <p class="font-light text-brand-dark/80 text-sm mb-4 leading-relaxed">Técnica terapêutica que estimula a circulação sanguínea, libera toxinas e reequilibra a energia do corpo, promovendo mais vitalidade e bem-estar.</p>
-                        <p class="font-light text-brand-dark/80 text-sm mb-6 leading-relaxed">Além de aliviar tensões musculares e reduzir dores, a ventosaterapia ativa o sistema energético, melhora o fluxo de energia vital e contribui para o relaxamento profundo, elevando sua disposição e autoestima.</p>
-                        <!-- LINK WHATSAPP -->
-                        <a href="https://wa.me/5516999999999?text=Ol%C3%A1!%20Te%20conheci%20no%20site%20e%20gostaria%20de%20agendar%20uma%20sess%C3%A3o%20de%20*Ventosaterapia*." target="_blank" class="text-brand-earth font-bold text-xs tracking-wider uppercase hover:text-brand-dark inline-flex items-center mt-2">Agendar Sessão <i data-feather="arrow-right" class="w-4 h-4 ml-1"></i></a>
-                    </div>
-                </div>
 
-                <!-- ================= VENTOSA + MASSAGEM ================= -->
-                <div class="flex flex-col md:flex-row-reverse gap-10 items-center">
-                    <div class="md:w-1/2 relative grid grid-cols-2 gap-4">
-                        <!-- [IMG-TERAP-1] FOTO 1 MASSAGEM TERAPÊUTICA -->
-                        <img src="https://i.imgur.com/fWu3Nwd.jpg" alt="Massagem Terapêutica" loading="lazy" decoding="async" class="w-full h-64 object-cover rounded-sm shadow-md mt-8">
-                        <!-- [IMG-TERAP-2] FOTO 2 MASSAGEM TERAPÊUTICA -->
-                        <img src="https://i.imgur.com/Y5JL7h0.jpg" alt="Ventosaterapia com Massagem" loading="lazy" decoding="async" class="w-full h-64 object-cover rounded-sm shadow-md">
-                    </div>
-                    <div class="md:w-1/2">
-                        <!-- TEXTO E DESCRIÇÃO -->
-                        <h4 class="font-serif text-3xl text-brand-dark mb-4">Ventosaterapia +<br>Massagem Terapêutica.</h4>
-                        <p class="font-light text-brand-dark/80 text-sm mb-6 text-justify leading-relaxed">Em minha abordagem terapêutica, combino a ventosaterapia com a massagem para potencializar os benefícios de ambas as técnicas. Durante a aplicação das ventosas, realizo manobras de massagem nos membros inferiores e superiores, proporcionando alívio de dores, redução do cansaço e melhora na circulação sanguínea.</p>
-                        <!-- LINK WHATSAPP -->
-                        <a href="https://wa.me/5516999999999?text=Ol%C3%A1!%20Te%20conheci%20no%20site%20e%20gostaria%20de%20agendar%20*Ventosaterapia%20%2B%20Massagem%20Terap%C3%AAutica*." target="_blank" class="text-brand-earth font-bold text-xs tracking-wider uppercase hover:text-brand-dark inline-flex items-center mt-2">Agendar Sessão <i data-feather="arrow-right" class="w-4 h-4 ml-1"></i></a>
-                    </div>
-                </div>
-
-                <!-- ================= MASSAGEM RELAXANTE ================= -->
-                <div class="flex flex-col md:flex-row gap-10 items-center">
-                    <div class="md:w-1/2 relative grid grid-cols-2 gap-4">
-                        <!-- [IMG-RELAX-1] FOTO 1 MASSAGEM RELAXANTE -->
-                        <img src="https://i.imgur.com/1TM18q1.jpg" alt="Massagem Relaxante" loading="lazy" decoding="async" class="w-full h-64 object-cover rounded-sm shadow-md">
-                        <!-- [IMG-RELAX-2] FOTO 2 MASSAGEM RELAXANTE -->
-                        <img src="https://i.imgur.com/UZxQsEw.jpg" alt="Momento Relaxante" loading="lazy" decoding="async" class="w-full h-64 object-cover rounded-sm shadow-md mt-8">
-                    </div>
-                    <div class="md:w-1/2">
-                        <!-- TEXTO E DESCRIÇÃO -->
-                        <h4 class="font-serif text-3xl text-brand-dark mb-4">Massagem<br>Relaxante</h4>
-                        <p class="font-light text-brand-dark/80 text-sm mb-4 leading-relaxed text-justify">Alivia tensões, reduz o estresse e proporciona uma sensação profunda de leveza.</p>
-                        <p class="font-light text-brand-dark/80 text-sm mb-4 leading-relaxed text-justify">Com manobras suaves por todo o corpo, estimula a circulação, melhora o sono, diminui a ansiedade e traz equilíbrio físico e emocional.</p>
-                        <p class="font-light text-brand-dark/80 text-sm mb-6 leading-relaxed text-justify">Um momento para cuidar de si e restaurar as energias.</p>
-                        <!-- LINK WHATSAPP -->
-                        <a href="https://wa.me/5516999999999?text=Ol%C3%A1!%20Te%20conheci%20no%20site%20e%20gostaria%20de%20agendar%20uma%20*Massagem%20Relaxante*." target="_blank" class="text-brand-earth font-bold text-xs tracking-wider uppercase hover:text-brand-dark inline-flex items-center mt-2">Agendar Sessão <i data-feather="arrow-right" class="w-4 h-4 ml-1"></i></a>
-                    </div>
-                </div>
-            </div>
+            <!-- Container preenchido dinamicamente (Ventosa, Ventosa+Massagem, Relaxante + infinitos novos) -->
+            <div id="corporais-list" class="space-y-24"></div>
         </div>
     </section>
 
     <!-- ======================================================= -->
-    <!-- SECÇÃO 7: EPILAÇÃO CORPORAL                             -->
-    <!-- COR DE FUNDO DESTA SECÇÃO: BEGE MÉDIO (bg-brand-nude)   -->
+    <!-- SECÇÃO 7: EPILAÇÃO CORPORAL (Lista Dinâmica Nível 2)    -->
     <!-- ======================================================= -->
     <section id="epilacao" class="py-24 bg-brand-nude/10 border-t border-brand-nude/30">
         <div class="max-w-6xl mx-auto px-6">
-            
+
             <div class="text-center mb-16">
-                <!-- TEXTO: TÍTULO GERAL DE EPILAÇÃO -->
-                <h3 class="font-serif text-3xl text-brand-dark mb-4">Epilação Corporal</h3>
+                <h3 id="epilacao-section-title" class="font-serif text-3xl text-brand-dark mb-4">Epilação Corporal</h3>
                 <div class="w-16 h-[1px] bg-brand-earth mx-auto"></div>
             </div>
-            
-            <div class="space-y-24">
-                <!-- ================= EPILAÇÃO FEMININA ================= -->
-                <div class="flex flex-col md:flex-row gap-10 items-center">
-                    <div class="md:w-1/2 relative grid grid-cols-2 gap-4">
-                        <!-- [IMG-EPIL-FEM-1] FOTO 1 EPILAÇÃO FEMININA -->
-                        <img src="https://i.imgur.com/B0YnZh2.jpg" alt="Epilação Feminina" loading="lazy" decoding="async" class="w-full h-64 object-cover rounded-sm shadow-md">
-                        <!-- [IMG-EPIL-FEM-2] FOTO 2 EPILAÇÃO FEMININA -->
-                        <img src="https://i.imgur.com/gM5CSZL.jpg" alt="Epilação com Cera" loading="lazy" decoding="async" class="w-full h-64 object-cover rounded-sm shadow-md mt-8">
-                    </div>
-                    <div class="md:w-1/2">
-                        <!-- TEXTO E DESCRIÇÃO -->
-                        <h4 class="font-serif text-3xl text-brand-dark mb-4">Feminina</h4>
-                        <p class="font-light text-brand-dark/80 text-sm mb-8 text-justify leading-relaxed">A epilação com cera é um método eficaz para a remoção dos pelos desde a raiz, proporcionando uma pele mais lisa, macia e com resultado duradouro. Além de reduzir o crescimento dos fios ao longo do tempo, esse procedimento também promove a renovação celular, removendo células mortas e deixando a pele mais saudável.</p>
-                        <!-- LINK WHATSAPP -->
-                        <a href="https://wa.me/5516999999999?text=Ol%C3%A1!%20Te%20conheci%20no%20site%20e%20gostaria%20de%20agendar%20uma%20sess%C3%A3o%20de%20*Epila%C3%A7%C3%A3o%20Feminina*." target="_blank" class="text-brand-earth font-bold text-xs tracking-wider uppercase hover:text-brand-dark inline-flex items-center">Agendar Sessão <i data-feather="arrow-right" class="w-4 h-4 ml-1"></i></a>
+
+            <!-- Container preenchido dinamicamente (Feminina, Masculina + novos) -->
+            <div id="epilacao-list" class="space-y-24"></div>
+        </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- [RESERVA 2] DEPILAÇÃO A LASER / NOVIDADE (Oculta/Toggle)-->
+    <!-- ======================================================= -->
+    <section id="laser" class="hidden py-24 bg-brand-dark text-brand-light relative overflow-hidden">
+        <div class="max-w-5xl mx-auto px-6 flex flex-col md:flex-row items-center gap-12 relative z-10">
+            <div class="md:w-1/2">
+                <div class="relative rounded-sm overflow-hidden shadow-2xl border border-brand-earth/30">
+                    <img id="laser-img" src="https://i.imgur.com/gM5CSZL.jpg" alt="Depilação a Laser" loading="lazy" decoding="async" class="w-full h-72 md:h-[430px] object-cover">
+                    <div id="laser-badge-float" class="absolute top-4 left-4 bg-brand-earth text-white text-[10px] font-bold tracking-[0.2em] uppercase px-4 py-1.5 rounded-full shadow-md">
+                        Novidade
                     </div>
                 </div>
-
-                <!-- ================= EPILAÇÃO MASCULINA ================= -->
-                <div class="flex flex-col md:flex-row-reverse gap-10 items-center">
-                    <div class="md:w-1/2 relative grid grid-cols-2 gap-4">
-                        <!-- [IMG-EPIL-MASC-1] FOTO 1 EPILAÇÃO MASCULINA -->
-                        <img src="https://i.imgur.com/VyOo9mf.jpg" alt="Epilação Masculina" loading="lazy" decoding="async" class="w-full h-64 object-cover rounded-sm shadow-md mt-8">
-                        <!-- [IMG-EPIL-MASC-2] FOTO 2 EPILAÇÃO MASCULINA -->
-                        <img src="https://i.imgur.com/ihh1JY2.jpg" alt="Epilação Masculina Detalhe" loading="lazy" decoding="async" class="w-full h-64 object-cover rounded-sm shadow-md">
-                    </div>
-                    <div class="md:w-1/2">
-                        <!-- TEXTO E DESCRIÇÃO -->
-                        <h4 class="font-serif text-3xl text-brand-dark mb-4">Masculina</h4>
-                        <p class="font-light text-brand-dark/80 text-sm mb-8 text-justify leading-relaxed">A epilação com cera é um método eficaz para a remoção dos pelos desde a raiz, proporcionando uma pele mais lisa, macia e com resultado duradouro. Além de reduzir o crescimento dos fios ao longo do tempo, esse procedimento também promove a renovação celular, removendo células mortas e deixando a pele mais saudável.</p>
-                        <!-- LINK WHATSAPP -->
-                        <a href="https://wa.me/5516999999999?text=Ol%C3%A1!%20Te%20conheci%20no%20site%20e%20gostaria%20de%20agendar%20uma%20sess%C3%A3o%20de%20*Epila%C3%A7%C3%A3o%20Masculina*." target="_blank" class="text-brand-earth font-bold text-xs tracking-wider uppercase hover:text-brand-dark inline-flex items-center">Agendar Sessão <i data-feather="arrow-right" class="w-4 h-4 ml-1"></i></a>
-                    </div>
+            </div>
+            <div class="md:w-1/2 space-y-6">
+                <span id="laser-eyebrow" class="text-brand-earth text-xs font-bold tracking-[0.25em] uppercase">Alta Tecnologia</span>
+                <h3 id="laser-title" class="font-serif text-3xl md:text-4xl text-brand-light leading-tight">Depilação a Laser</h3>
+                <p id="laser-desc" class="font-light text-brand-light/80 text-sm leading-relaxed text-justify"></p>
+                <ul id="laser-highlights" class="space-y-2.5 text-sm font-light text-brand-nude pt-1"></ul>
+                <div class="pt-4">
+                    <a id="laser-wa-btn" href="#" target="_blank" class="inline-flex items-center gap-2 bg-brand-earth text-white px-8 py-3.5 rounded-full text-xs font-bold tracking-[0.18em] uppercase hover:bg-white hover:text-brand-dark transition-colors shadow-lg">
+                        <span id="laser-cta-label">Avaliação Gratuita</span>
+                        <i data-feather="arrow-right" class="w-4 h-4"></i>
+                    </a>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- ======================================================= -->
-    <!-- SECÇÃO 8: RODAPÉ DO SITE (Footer)                       -->
-    <!-- COR DE FUNDO DESTA SECÇÃO: MARROM ESCURO (bg-brand-dark)-->
+    <!-- [NÍVEL 3] ÁREA LIVRE - BLOCOS ESTILO LEGO (Opcional)    -->
+    <!-- ======================================================= -->
+    <div id="custom-blocks-container"></div>
+
+    <!-- ======================================================= -->
+    <!-- [RESERVA 5] DÚVIDAS FREQUENTES - FAQ (Oculta/Toggle)    -->
+    <!-- ======================================================= -->
+    <section id="faq" class="hidden py-20 bg-white border-t border-brand-nude/30">
+        <div class="max-w-3xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <span class="text-brand-earth text-xs font-bold tracking-[0.25em] uppercase">Tire suas Dúvidas</span>
+                <h3 id="faq-section-title" class="font-serif text-3xl text-brand-dark mt-2 mb-4">Perguntas Frequentes</h3>
+                <div class="w-16 h-[1px] bg-brand-earth mx-auto"></div>
+            </div>
+            <div id="faq-list" class="divide-y divide-brand-nude/50 border-t border-b border-brand-nude/50"></div>
+        </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- SECÇÃO 8: RODAPÉ DO SITE (Footer Compacto)              -->
     <!-- ======================================================= -->
     <footer id="agendamento" class="bg-brand-dark text-brand-light py-16 border-t-[8px] border-brand-earth">
         <div class="max-w-6xl mx-auto px-6 grid grid-cols-2 md:grid-cols-3 gap-y-12 gap-x-6">
-            
+
             <div class="col-span-2 md:col-span-1">
-                <!-- TEXTOS: TÍTULO CONTATO E LINKS (WhatsApp e Instagram) -->
                 <h4 class="font-serif text-2xl mb-6">Contato</h4>
                 <div class="flex flex-wrap items-center gap-6">
-                    <!-- LINK DO BOTAO WHATSAPP FINAL -->
-                    <a href="https://wa.me/5516999999999?text=Ol%C3%A1!%20Te%20conheci%20no%20site%20e%20gostaria%20de%20tirar%20uma%20d%C3%BAvida%20sobre%20os%20procedimentos." target="_blank" class="inline-flex items-center gap-2 bg-brand-earth text-white px-6 py-2.5 rounded-full text-xs font-bold hover:bg-white hover:text-brand-dark transition-colors">
+                    <a id="footer-wa-btn" href="https://wa.me/5516999999999?text=Ol%C3%A1!%20Te%20conheci%20no%20site%20e%20gostaria%20de%20tirar%20uma%20d%C3%BAvida%20sobre%20os%20procedimentos." target="_blank" class="inline-flex items-center gap-2 bg-brand-earth text-white px-6 py-2.5 rounded-full text-xs font-bold hover:bg-white hover:text-brand-dark transition-colors">
                         <i data-feather="message-circle" class="w-4 h-4"></i> WhatsApp
                     </a>
-                    <!-- LINK E NOME DO INSTAGRAM -->
-                    <a href="https://instagram.com/andrade_estetica" target="_blank" class="font-light text-sm flex items-center gap-2 hover:text-brand-earth transition-colors">
-                        <i data-feather="instagram" class="w-4 h-4"></i> @andrade_estetica
+                    <a id="footer-ig-link" href="https://instagram.com/andrade_estetica" target="_blank" class="font-light text-sm flex items-center gap-2 hover:text-brand-earth transition-colors">
+                        <i data-feather="instagram" class="w-4 h-4"></i>
+                        <span id="footer-ig-handle">@andrade_estetica</span>
                     </a>
                 </div>
             </div>
-            
+
             <div class="col-span-1 md:text-center">
-                <!-- TEXTOS: TÍTULO E LISTA DE PAGAMENTOS -->
                 <h4 class="font-serif text-xl mb-6 text-brand-nude">Pagamento</h4>
-                <ul class="font-light text-sm space-y-3 inline-block text-left">
+                <ul id="footer-pagamentos" class="font-light text-sm space-y-3 inline-block text-left">
                     <li>• PIX / Dinheiro</li>
                     <li>• Cartão de Crédito/Débito</li>
                 </ul>
             </div>
-            
+
             <div class="col-span-1 md:text-right text-sm font-light">
-                <!-- TEXTOS: TÍTULO E HORÁRIO DE FUNCIONAMENTO -->
                 <h4 class="font-serif text-xl mb-6 text-brand-nude">Horário</h4>
-                <div class="space-y-3">
+                <div id="footer-horarios" class="space-y-3">
                     <p>Seg a Sex: 09:00 - 18:00</p>
                     <p>Sáb: 09:00 - 13:00</p>
                 </div>
             </div>
         </div>
 
-        <!-- LINHA FINAL DO RODAPÉ (Assinatura e Direitos de Autor) -->
-        <div class="max-w-6xl mx-auto px-6 mt-12 pt-8 border-t border-white/10 text-center flex flex-col items-center">
-            <!-- [LOGO] IMAGEM DA ASSINATURA NO FUNDO DO RODAPÉ -->
-            <img src="https://i.imgur.com/AhNe8Vd.png" alt="Assinatura" loading="lazy" class="h-10 mb-4 opacity-30 brightness-0 invert">
-            <!-- TEXTO: DIREITOS DE AUTOR -->
-            <p class="text-xs font-light text-white/40">&copy; 2024 Ana Carolina Andrade.</p>
+        <!-- LINHA FINAL DO RODAPÉ -->
+        <div class="max-w-6xl mx-auto px-6 mt-12 pt-8 border-t border-white/10 text-center flex flex-col items-center relative">
+            <img id="footer-logo" src="https://i.imgur.com/AhNe8Vd.png" alt="Assinatura" loading="lazy" class="h-10 mb-4 opacity-30 brightness-0 invert">
+            <div class="flex items-center justify-center gap-3">
+                <p id="footer-copy" class="text-xs font-light text-white/40">&copy; 2026 Ana Carolina Andrade.</p>
+                <!-- BOTÃO DISCRETO DE ACESSO AO PAINEL ADMINISTRATIVO -->
+                <button id="open-admin-trigger" type="button" title="Área da Profissional (Admin)" class="text-white/25 hover:text-brand-earth transition-colors p-1" aria-label="Abrir Painel Administrativo">
+                    <i data-feather="lock" class="w-3.5 h-3.5"></i>
+                </button>
+            </div>
         </div>
     </footer>
 
     <!-- ======================================================= -->
-    <!-- LÓGICA DE PROGRAMAÇÃO (JavaScript e Ícones)             -->
-    <!-- OTIMIZAÇÃO MÁXIMA (Cache de elementos e Eventos Passivos)-->
+    <!-- MODAL DE LOGIN DO PAINEL ADMINISTRATIVO                 -->
     <!-- ======================================================= -->
-    
-    <script src="https://unpkg.com/feather-icons" defer></script>
+    <div id="admin-login-modal" class="hidden fixed inset-0 z-[90] bg-brand-dark/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-brand-light w-full max-w-sm rounded-xl shadow-2xl border border-brand-nude p-7 relative">
+            <button id="close-login-btn" type="button" class="absolute top-4 right-4 text-brand-dark/50 hover:text-brand-dark p-1">
+                <i data-feather="x" class="w-5 h-5"></i>
+            </button>
+            <div class="text-center mb-6">
+                <div class="w-12 h-12 rounded-full bg-brand-nude/50 text-brand-earth flex items-center justify-center mx-auto mb-3">
+                    <i data-feather="key" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-serif text-2xl text-brand-dark">Área da Profissional</h3>
+                <p class="text-xs text-brand-dark/60 mt-1">Digite a senha para editar o site sem código</p>
+            </div>
+            <form id="admin-login-form" class="space-y-4">
+                <div>
+                    <input id="admin-password-input" type="password" placeholder="Senha de acesso" autocomplete="current-password" class="w-full px-4 py-3 rounded-lg bg-white border border-brand-nude text-sm text-brand-dark focus:outline-none focus:border-brand-earth">
+                    <p id="admin-login-error" class="hidden text-xs text-red-600 mt-1.5">Senha incorreta. Tente novamente.</p>
+                </div>
+                <button type="submit" class="w-full bg-brand-earth text-white py-3 rounded-lg text-xs font-bold tracking-[0.2em] uppercase hover:bg-brand-dark transition-colors">
+                    Entrar no Painel
+                </button>
+                <p class="text-[11px] text-center text-brand-dark/45">Senha inicial padrão: <strong class="text-brand-dark/70">carol2026</strong> (alterável no painel)</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- ======================================================= -->
+    <!-- PAINEL ADMINISTRATIVO COMPLETO (3 NÍVEIS + GITHUB SYNC) -->
+    <!-- ======================================================= -->
+    <div id="admin-panel" class="hidden fixed inset-0 z-[100] bg-brand-dark/60 backdrop-blur-sm flex items-center justify-center md:p-4">
+        <div class="bg-brand-light w-full h-full md:h-[92vh] md:max-w-5xl md:rounded-2xl shadow-2xl border border-brand-nude flex flex-col overflow-hidden">
+
+            <!-- Topo do Painel -->
+            <div class="bg-brand-dark text-brand-light px-5 py-4 flex items-center justify-between flex-shrink-0">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-full bg-brand-earth/25 border border-brand-earth/50 flex items-center justify-center text-brand-nude">
+                        <i data-feather="sliders" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-serif text-lg leading-tight">Painel Andrade Estética</h2>
+                        <div class="flex items-center gap-2 mt-0.5">
+                            <span id="admin-status-badge" class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
+                            <span id="admin-status-text" class="text-[11px] text-brand-nude/80">Modo edição pronto</span>
+                        </div>
+                    </div>
+                </div>
+                <button id="close-admin-btn" type="button" class="text-brand-nude/80 hover:text-white flex items-center gap-1.5 text-xs uppercase tracking-wider px-3 py-1.5 rounded-lg hover:bg-white/10 transition-colors">
+                    <span>Fechar</span>
+                    <i data-feather="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Corpo do Painel: Menu Lateral (3 Níveis) + Área de Edição -->
+            <div class="flex-1 flex flex-col md:flex-row overflow-hidden">
+
+                <!-- Menu de Navegação dos 3 Níveis -->
+                <aside class="bg-white border-b md:border-b-0 md:border-r border-brand-nude/60 md:w-64 flex-shrink-0 overflow-x-auto md:overflow-y-auto admin-scroll">
+                    <div class="flex md:flex-col p-3 gap-1.5 min-w-max md:min-w-0">
+                        <p class="hidden md:block text-[10px] font-bold tracking-[0.2em] uppercase text-brand-earth px-3 pt-2 pb-1">Nível 1 • Dia a Dia</p>
+                        <button type="button" data-tab="gavetas" class="admin-tab-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-lg text-xs font-bold text-left transition-colors bg-brand-nude/40 text-brand-dark">
+                            <i data-feather="toggle-right" class="w-4 h-4 text-brand-earth"></i>
+                            <span>Gavetas & Promoções</span>
+                        </button>
+                        <button type="button" data-tab="geral" class="admin-tab-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-lg text-xs font-medium text-left text-brand-dark/70 hover:bg-brand-light transition-colors">
+                            <i data-feather="home" class="w-4 h-4 text-brand-earth"></i>
+                            <span>Capa, Sobre & Contato</span>
+                        </button>
+
+                        <p class="hidden md:block text-[10px] font-bold tracking-[0.2em] uppercase text-brand-earth px-3 pt-4 pb-1">Nível 2 • Listas</p>
+                        <button type="button" data-tab="servicos" class="admin-tab-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-lg text-xs font-medium text-left text-brand-dark/70 hover:bg-brand-light transition-colors">
+                            <i data-feather="layers" class="w-4 h-4 text-brand-earth"></i>
+                            <span>Serviços (Faciais/Corp.)</span>
+                        </button>
+                        <button type="button" data-tab="social" class="admin-tab-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-lg text-xs font-medium text-left text-brand-dark/70 hover:bg-brand-light transition-colors">
+                            <i data-feather="message-square" class="w-4 h-4 text-brand-earth"></i>
+                            <span>Depoimentos & FAQ</span>
+                        </button>
+
+                        <p class="hidden md:block text-[10px] font-bold tracking-[0.2em] uppercase text-brand-earth px-3 pt-4 pb-1">Nível 3 • Avançado</p>
+                        <button type="button" data-tab="blocos" class="admin-tab-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-lg text-xs font-medium text-left text-brand-dark/70 hover:bg-brand-light transition-colors">
+                            <i data-feather="grid" class="w-4 h-4 text-brand-earth"></i>
+                            <span>Área Livre (Blocos)</span>
+                        </button>
+
+                        <p class="hidden md:block text-[10px] font-bold tracking-[0.2em] uppercase text-brand-earth px-3 pt-4 pb-1">Publicação</p>
+                        <button type="button" data-tab="publicar" class="admin-tab-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-lg text-xs font-medium text-left text-brand-dark/70 hover:bg-brand-light transition-colors">
+                            <i data-feather="upload-cloud" class="w-4 h-4 text-brand-earth"></i>
+                            <span>Publicar no GitHub</span>
+                        </button>
+                    </div>
+                </aside>
+
+                <!-- Conteúdo Dinâmico das Abas -->
+                <div id="admin-tab-content" class="flex-1 overflow-y-auto p-5 md:p-7 space-y-6 admin-scroll">
+                    <!-- Preenchido via JavaScript -->
+                </div>
+            </div>
+
+            <!-- Barra Inferior Fixa de Ações do Painel -->
+            <div class="bg-white border-t border-brand-nude/60 px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 flex-shrink-0">
+                <p class="text-[11px] text-brand-dark/60 hidden sm:block">Fotos da galeria são comprimidas automaticamente (estilo TinyPNG).</p>
+                <div class="flex items-center gap-2.5 ml-auto w-full sm:w-auto justify-end">
+                    <button id="admin-preview-save-btn" type="button" class="flex-1 sm:flex-none bg-brand-nude/60 text-brand-dark px-5 py-2.5 rounded-lg text-xs font-bold tracking-wider uppercase hover:bg-brand-nude transition-colors">
+                        Salvar e Ver na Hora
+                    </button>
+                    <button id="admin-publish-github-quick" type="button" class="flex-1 sm:flex-none bg-brand-earth text-white px-5 py-2.5 rounded-lg text-xs font-bold tracking-wider uppercase hover:bg-brand-dark transition-colors inline-flex items-center justify-center gap-2">
+                        <i data-feather="globe" class="w-3.5 h-3.5"></i>
+                        <span>Publicar Oficial</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================= -->
+    <!-- MODAL DE CONFIRMAÇÃO PERSONALIZADO (Substitui confirm())-->
+    <!-- ======================================================= -->
+    <div id="custom-confirm-modal" class="hidden fixed inset-0 z-[120] bg-brand-dark/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-sm rounded-xl shadow-2xl border border-brand-nude p-6 space-y-4">
+            <h4 id="confirm-title" class="font-serif text-xl text-brand-dark">Confirmar ação</h4>
+            <p id="confirm-message" class="text-sm text-brand-dark/75 font-light"></p>
+            <div class="flex justify-end gap-2.5 pt-2">
+                <button id="confirm-cancel-btn" type="button" class="px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider text-brand-dark/70 hover:bg-brand-light">Cancelar</button>
+                <button id="confirm-ok-btn" type="button" class="px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-red-600 text-white hover:bg-red-700">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================= -->
+    <!-- TOAST DE NOTIFICAÇÕES (Substitui alert())               -->
+    <!-- ======================================================= -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[130] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ======================================================= -->
+    <!-- LÓGICA COMPLETA: SITE, PARALLAX GPU, CMS 3 NÍVEIS E SYNC-->
+    <!-- ======================================================= -->
+    <script src="https://unpkg.com/feather-icons" defer onload="window.refreshIcons && window.refreshIcons()"></script>
     <script>
-        document.addEventListener("DOMContentLoaded", function() {
-            if (typeof feather !== 'undefined') {
+        // ===================================================================== //
+        // 1. BANCO DE DADOS PADRÃO DO SITE (Fallback imediato e 100% original)  //
+        //    Preserva exatamente todos os seus textos e links otimizados!       //
+        // ===================================================================== //
+        const DEFAULT_SITE_DATA = {
+            adminPassword: "carol2026",
+            geral: {
+                nomeTopo: "Ana Carolina",
+                whatsapp: "5516999999999",
+                whatsappMsgGeral: "Olá! Te conheci no site e gostaria de agendar um horário.",
+                whatsappMsgRodape: "Olá! Te conheci no site e gostaria de tirar uma dúvida sobre os procedimentos.",
+                instagramHandle: "@andrade_estetica",
+                instagramUrl: "https://instagram.com/andrade_estetica",
+                logoUrl: "https://i.imgur.com/AhNe8Vd.png",
+                pagamentos: ["PIX / Dinheiro", "Cartão de Crédito/Débito"],
+                horarios: ["Seg a Sex: 09:00 - 18:00", "Sáb: 09:00 - 13:00"],
+                copyright: "© 2026 Ana Carolina Andrade."
+            },
+            // [RESERVA 1] FAIXA DE PROMOÇÃO RELÂMPAGO (Começa oculta -> ativa no painel)
+            promo: {
+                ativo: false,
+                texto: "Agenda aberta com condição especial • Ganhe um Spa Labial na Limpeza de Pele!",
+                botaoTexto: "Quero Aproveitar",
+                whatsappMsg: "Olá! Vi a promoção no site e gostaria de aproveitar essa condição especial."
+            },
+            capa: {
+                linha1: "Pause, respire,",
+                italico: "cuide-se.",
+                subtitulo: "Skincare, Limpeza de Pele, Massagem e Epilação",
+                // [IMG-CAPA]
+                imagemFundo: "https://i.imgur.com/LGln6Vh.png"
+            },
+            sobre: {
+                etiqueta: "Apresentação",
+                titulo: "Seja muito\nbem-vindo(a)!",
+                paragrafos: [
+                    "O meu nome é Ana Carolina, licenciada em Estética e Cosmética pela Universidade de Araraquara (UNIARA).",
+                    "Sou apaixonada por proporcionar bem-estar e autoestima através da estética. O meu objetivo é proporcionar muito mais do que um procedimento estético, mas sim uma experiência única de relaxamento e cuidado."
+                ],
+                // [IMG-SOBRE]
+                foto: "https://i.imgur.com/TAbxONY.png"
+            },
+            skincare: {
+                titulo: "Consultoria de\nSkincare Personalizada",
+                paragrafos: [
+                    "Cada pele é única e merece um cuidado feito sob medida. A consultoria de skincare é um atendimento individualizado que avalia profundamente as necessidades da sua pele, levando em conta fatores como rotina, alimentação, estilo de vida, hábitos, sensibilidade e objetivos estéticos.",
+                    "Após esta análise completa, é elaborado um protocolo de cuidados com produtos manipulados personalizados, formulados exclusivamente com ativos específicos para o seu tipo de pele e as suas necessidades reais."
+                ],
+                // [IMG-SKINCARE]
+                foto: "https://i.imgur.com/x5uyJvN.png",
+                whatsappMsg: "Olá! Te conheci no site e gostaria de agendar uma *Consultoria de Skincare*."
+            },
+            parallax: {
+                // [IMG-PARALLAX]
+                foto: "https://i.imgur.com/oEOM72a.jpg"
+            },
+            // NÍVEL 2: LISTA DINÂMICA DE FACIAIS
+            faciais: [
+                {
+                    id: "fac-1",
+                    titulo: "Limpeza de Pele Personalizada",
+                    subtitulo: "",
+                    etiqueta: "",
+                    destaque: false,
+                    descricao: "Procedimento essencial para remover impurezas, pontos negros e células mortas, deixando a pele mais saudável, macia e iluminada.",
+                    whatsappMsg: "Olá! Te conheci no site e gostaria de agendar uma *Limpeza de Pele*."
+                },
+                {
+                    id: "fac-2",
+                    titulo: "Duo Glow",
+                    subtitulo: "Limpeza + Hidratação Profunda + Spa Labial",
+                    etiqueta: "Protocolo",
+                    destaque: true,
+                    descricao: "Combinação de técnicas para renovação celular, equilíbrio hídrico e estímulo ao viço natural da pele com efeito glow imediato.",
+                    whatsappMsg: "Olá! Te conheci no site e gostaria de agendar o *Protocolo Duo Glow*."
+                },
+                {
+                    id: "fac-3",
+                    titulo: "Hidratação com Fios de Seda",
+                    subtitulo: "",
+                    etiqueta: "",
+                    destaque: false,
+                    descricao: "Tratamento intensivo que une fios de seda e ácido hialurónico para uma hidratação poderosa e toque aveludado.",
+                    whatsappMsg: "Olá! Te conheci no site e gostaria de agendar a *Hidratação com Fios de Seda*."
+                }
+            ],
+            // NÍVEL 2: LISTA DINÂMICA DE CORPORAIS
+            corporais: [
+                {
+                    id: "corp-1",
+                    titulo: "Ventosaterapia",
+                    paragrafos: [
+                        "Técnica terapêutica que estimula a circulação sanguínea, libera toxinas e reequilibra a energia do corpo, promovendo mais vitalidade e bem-estar.",
+                        "Além de aliviar tensões musculares e reduzir dores, a ventosaterapia ativa o sistema energético, melhora o fluxo de energia vital e contribui para o relaxamento profundo, elevando sua disposição e autoestima."
+                    ],
+                    // [IMG-VENTOSA-1] e [IMG-VENTOSA-2]
+                    foto1: "https://i.imgur.com/ziZ5Gun.jpg",
+                    foto2: "https://i.imgur.com/1mzoJyU.jpg",
+                    whatsappMsg: "Olá! Te conheci no site e gostaria de agendar uma sessão de *Ventosaterapia*."
+                },
+                {
+                    id: "corp-2",
+                    titulo: "Ventosaterapia +\nMassagem Terapêutica.",
+                    paragrafos: [
+                        "Em minha abordagem terapêutica, combino a ventosaterapia com a massagem para potencializar os benefícios de ambas as técnicas. Durante a aplicação das ventosas, realizo manobras de massagem nos membros inferiores e superiores, proporcionando alívio de dores, redução do cansaço e melhora na circulação sanguínea."
+                    ],
+                    // [IMG-TERAP-1] e [IMG-TERAP-2]
+                    foto1: "https://i.imgur.com/fWu3Nwd.jpg",
+                    foto2: "https://i.imgur.com/Y5JL7h0.jpg",
+                    whatsappMsg: "Olá! Te conheci no site e gostaria de agendar *Ventosaterapia + Massagem Terapêutica*."
+                },
+                {
+                    id: "corp-3",
+                    titulo: "Massagem\nRelaxante",
+                    paragrafos: [
+                        "Alivia tensões, reduz o estresse e proporciona uma sensação profunda de leveza.",
+                        "Com manobras suaves por todo o corpo, estimula a circulação, melhora o sono, diminui a ansiedade e traz equilíbrio físico e emocional.",
+                        "Um momento para cuidar de si e restaurar as energias."
+                    ],
+                    // [IMG-RELAX-1] e [IMG-RELAX-2]
+                    foto1: "https://i.imgur.com/1TM18q1.jpg",
+                    foto2: "https://i.imgur.com/UZxQsEw.jpg",
+                    whatsappMsg: "Olá! Te conheci no site e gostaria de agendar uma *Massagem Relaxante*."
+                }
+            ],
+            // NÍVEL 2: LISTA DINÂMICA DE EPILAÇÃO
+            epilacao: [
+                {
+                    id: "epil-1",
+                    titulo: "Feminina",
+                    paragrafos: [
+                        "A epilação com cera é um método eficaz para a remoção dos pelos desde a raiz, proporcionando uma pele mais lisa, macia e com resultado duradouro. Além de reduzir o crescimento dos fios ao longo do tempo, esse procedimento também promove a renovação celular, removendo células mortas e deixando a pele mais saudável."
+                    ],
+                    // [IMG-EPIL-FEM-1] e [IMG-EPIL-FEM-2]
+                    foto1: "https://i.imgur.com/B0YnZh2.jpg",
+                    foto2: "https://i.imgur.com/gM5CSZL.jpg",
+                    whatsappMsg: "Olá! Te conheci no site e gostaria de agendar uma sessão de *Epilação Feminina*."
+                },
+                {
+                    id: "epil-2",
+                    titulo: "Masculina",
+                    paragrafos: [
+                        "A epilação com cera é um método eficaz para a remoção dos pelos desde a raiz, proporcionando uma pele mais lisa, macia e com resultado duradouro. Além de reduzir o crescimento dos fios ao longo do tempo, esse procedimento também promove a renovação celular, removendo células mortas e deixando a pele mais saudável."
+                    ],
+                    // [IMG-EPIL-MASC-1] e [IMG-EPIL-MASC-2]
+                    foto1: "https://i.imgur.com/VyOo9mf.jpg",
+                    foto2: "https://i.imgur.com/ihh1JY2.jpg",
+                    whatsappMsg: "Olá! Te conheci no site e gostaria de agendar uma sessão de *Epilação Masculina*."
+                }
+            ],
+            // [RESERVA 2] DEPILAÇÃO A LASER (Começa oculta -> ativa no painel e liga o menu automaticamente!)
+            laser: {
+                ativo: false,
+                menuLabel: "Laser",
+                badge: "Novidade",
+                eyebrow: "Alta Tecnologia & Conforto",
+                titulo: "Depilação a Laser",
+                descricao: "Liberdade e praticidade para a sua rotina com resultados duradouros desde as primeiras sessões. Tecnologia segura, confortável e personalizada para o seu fototipo de pele, reduzindo progressivamente os pelos e evitando foliculite.",
+                destaques: [
+                    "Ponteira resfriada para maior conforto durante a aplicação",
+                    "Elimina pelos encravados e melhora a textura da pele",
+                    "Protocolos personalizados para áreas faciais e corporais"
+                ],
+                foto: "https://i.imgur.com/gM5CSZL.jpg",
+                botaoTexto: "Agendar Avaliação a Laser",
+                whatsappMsg: "Olá! Vi a novidade de *Depilação a Laser* no site e gostaria de saber mais sobre valores e horários."
+            },
+            // [RESERVA 3] DEPOIMENTOS / PROVA SOCIAL (Começa oculta -> ativa no painel)
+            depoimentos: {
+                ativo: false,
+                titulo: "O que dizem as clientes",
+                itens: [
+                    {
+                        id: "dep-1",
+                        nome: "Mariana S.",
+                        servico: "Limpeza de Pele & Duo Glow",
+                        texto: "Atendimento impecável! A Ana tem a mão super leve, o ambiente é acolhedor e minha pele saiu iluminada como nunca.",
+                        estrelas: 5
+                    },
+                    {
+                        id: "dep-2",
+                        nome: "Fernanda R.",
+                        servico: "Massagem Relaxante",
+                        texto: "Muito mais do que uma massagem, é um verdadeiro ritual de paz. Saí completamente renovada e sem dores nas costas.",
+                        estrelas: 5
+                    },
+                    {
+                        id: "dep-3",
+                        nome: "Camila M.",
+                        servico: "Consultoria de Skincare",
+                        texto: "Finalmente entendi o que minha pele precisava sem gastar à toa. Os manipulados transformaram minha rotina.",
+                        estrelas: 5
+                    }
+                ]
+            },
+            // [RESERVA 5] DÚVIDAS FREQUENTES - FAQ (Começa oculta -> ativa no painel)
+            faq: {
+                ativo: false,
+                titulo: "Perguntas Frequentes",
+                itens: [
+                    {
+                        id: "faq-1",
+                        pergunta: "Como devo preparar a pele para a Depilação a Laser?",
+                        resposta: "Recomendamos raspar a região com lâmina 1 dia antes da sessão e evitar exposição solar direta na área tratada nos dias que antecedem o procedimento. Não utilize cera ou pinça durante o tratamento."
+                    },
+                    {
+                        id: "faq-2",
+                        pergunta: "A Consultoria de Skincare inclui os produtos manipulados?",
+                        resposta: "Na consultoria realizamos uma avaliação completa do seu tipo de pele e estilo de vida e elaboramos a prescrição personalizada com os ativos ideais para você manipular na farmácia de sua preferência."
+                    },
+                    {
+                        id: "faq-3",
+                        pergunta: "Quais são as formas de pagamento e pacotes?",
+                        resposta: "Aceitamos PIX, dinheiro e cartões de crédito e débito. Também oferecemos condições especiais para pacotes de sessões em procedimentos corporais e laser."
+                    }
+                ]
+            },
+            // NÍVEL 3: ÁREA LIVRE (BLOCOS LEGO OPCIONAIS)
+            blocosExtras: []
+        };
+
+        // ===================================================================== //
+        // 2. ESTADO GLOBAL E UTILITÁRIOS SEGUROS                                //
+        // ===================================================================== //
+        const LOCAL_STORAGE_KEY = "andrade_estetica_site_data_v2";
+        const GITHUB_CONFIG_KEY = "andrade_estetica_github_cfg_v1";
+
+        let siteData = deepClone(DEFAULT_SITE_DATA);
+        let draftData = null;
+        let currentAdminTab = "gavetas";
+        let confirmCallback = null;
+
+        // Variáveis em cache para o Parallax GPU 60/120fps
+        let parallaxTopCached = 0;
+        let parallaxHeightCached = 0;
+        let windowHeightCached = window.innerHeight;
+
+        function deepClone(obj) {
+            return JSON.parse(JSON.stringify(obj));
+        }
+
+        function escapeHtml(str) {
+            if (str === null || str === undefined) return "";
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        function nl2br(str) {
+            return escapeHtml(str).replace(/\n/g, "<br>");
+        }
+
+        function buildWhatsAppUrl(phone, message) {
+            const digits = String(phone || "5516999999999").replace(/\D/g, "");
+            return `https://wa.me/${digits}?text=${encodeURIComponent(message || "Olá!")}`;
+        }
+
+        function generateId(prefix) {
+            return `${prefix}-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
+        }
+
+        window.refreshIcons = function() {
+            if (typeof feather !== "undefined") {
                 feather.replace();
             }
+        };
 
-            // === OTIMIZAÇÃO MÁXIMA: CACHE DE ELEMENTOS ===
-            // O site agora pega nestes elementos 1 vez e guarda na memória!
-            const header = document.getElementById('main-header');
-            const logoText = document.getElementById('logo-text');
-            const logoImg = document.getElementById('logo-img');
-            const parallaxSection = document.getElementById('parallax-section');
-            const parallaxImg = document.getElementById('parallax-img');
-            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-            const mobileMenu = document.getElementById('mobile-menu');
-            const mobileLinks = document.querySelectorAll('.mobile-link');
+        // Mescla segura para garantir que dados antigos não percam campos novos
+        function mergeSiteData(incoming) {
+            const base = deepClone(DEFAULT_SITE_DATA);
+            if (!incoming || typeof incoming !== "object") return base;
+            return {
+                ...base,
+                ...incoming,
+                geral: { ...base.geral, ...(incoming.geral || {}) },
+                promo: { ...base.promo, ...(incoming.promo || {}) },
+                capa: { ...base.capa, ...(incoming.capa || {}) },
+                sobre: { ...base.sobre, ...(incoming.sobre || {}) },
+                skincare: { ...base.skincare, ...(incoming.skincare || {}) },
+                parallax: { ...base.parallax, ...(incoming.parallax || {}) },
+                laser: { ...base.laser, ...(incoming.laser || {}) },
+                depoimentos: { ...base.depoimentos, ...(incoming.depoimentos || {}) },
+                faq: { ...base.faq, ...(incoming.faq || {}) },
+                faciais: Array.isArray(incoming.faciais) ? incoming.faciais : base.faciais,
+                corporais: Array.isArray(incoming.corporais) ? incoming.corporais : base.corporais,
+                epilacao: Array.isArray(incoming.epilacao) ? incoming.epilacao : base.epilacao,
+                blocosExtras: Array.isArray(incoming.blocosExtras) ? incoming.blocosExtras : base.blocosExtras
+            };
+        }
+
+        // Notificação elegante (Toast) - Sem alert()!
+        function showToast(message, type = "success") {
+            const container = document.getElementById("toast-container");
+            if (!container) return;
+            const toast = document.createElement("div");
+            const colors = type === "error"
+                ? "bg-red-700 text-white border-red-900"
+                : type === "info"
+                    ? "bg-brand-dark text-brand-light border-brand-earth"
+                    : "bg-emerald-800 text-white border-emerald-950";
+            toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-xl border text-xs font-medium flex items-center gap-2.5 max-w-xs transition-all duration-300 translate-y-2 opacity-0 ${colors}`;
+            toast.innerHTML = `<span>${escapeHtml(message)}</span>`;
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove("translate-y-2", "opacity-0");
+            });
+            setTimeout(() => {
+                toast.classList.add("translate-y-2", "opacity-0");
+                setTimeout(() => toast.remove(), 300);
+            }, 3800);
+        }
+
+        // Modal de confirmação customizado - Sem confirm()!
+        function showConfirm(title, message, onConfirm) {
+            document.getElementById("confirm-title").textContent = title;
+            document.getElementById("confirm-message").textContent = message;
+            confirmCallback = onConfirm;
+            document.getElementById("custom-confirm-modal").classList.remove("hidden");
+        }
+
+        // ===================================================================== //
+        // 3. COMPRESSOR AUTOMÁTICO DE FOTOS (TinyPNG embutido no navegador!)    //
+        // ===================================================================== //
+        function compressImageFile(file, maxWidth = 1100, quality = 0.80) {
+            return new Promise((resolve, reject) => {
+                try {
+                    const originalKB = Math.round(file.size / 1024);
+                    const isPng = file.type === "image/png";
+                    const reader = new FileReader();
+                    reader.onerror = () => reject(new Error("Não foi possível ler a imagem."));
+                    reader.onload = (e) => {
+                        const img = new Image();
+                        img.onerror = () => reject(new Error("Arquivo de imagem inválido."));
+                        img.onload = () => {
+                            let width = img.width;
+                            let height = img.height;
+                            if (width > maxWidth) {
+                                height = Math.round((height * maxWidth) / width);
+                                width = maxWidth;
+                            }
+                            const canvas = document.createElement("canvas");
+                            canvas.width = width;
+                            canvas.height = height;
+                            const ctx = canvas.getContext("2d");
+                            ctx.drawImage(img, 0, 0, width, height);
+
+                            // Se for PNG transparente (ex: foto sem fundo ou logo), tenta WebP leve com transparência!
+                            let outputMime = isPng ? "image/webp" : "image/jpeg";
+                            let dataUrl = canvas.toDataURL(outputMime, quality);
+                            if (isPng && !dataUrl.startsWith("data:image/webp")) {
+                                outputMime = "image/png";
+                                dataUrl = canvas.toDataURL("image/png");
+                            }
+
+                            const compressedKB = Math.round((dataUrl.length * 3) / 4 / 1024);
+                            resolve({ dataUrl, originalKB, compressedKB, mime: outputMime });
+                        };
+                        img.src = e.target.result;
+                    };
+                    reader.readAsDataURL(file);
+                } catch (err) {
+                    reject(err);
+                }
+            });
+        }
+
+        // ===================================================================== //
+        // 4. RENDERIZAÇÃO COMPLETA DO SITE PÚBLICO                              //
+        // ===================================================================== //
+        function renderSite(data) {
+            const phone = data.geral.whatsapp;
+
+            // --- Faixa de Promoção (Reserva 1) ---
+            const promoBanner = document.getElementById("promo-banner");
+            if (data.promo.ativo && data.promo.texto.trim()) {
+                promoBanner.classList.remove("hidden");
+                document.getElementById("promo-text").textContent = data.promo.texto;
+                document.getElementById("promo-cta-label").textContent = data.promo.botaoTexto || "Aproveitar";
+                document.getElementById("promo-cta").href = buildWhatsAppUrl(phone, data.promo.whatsappMsg);
+            } else {
+                promoBanner.classList.add("hidden");
+            }
+
+            // --- Cabeçalho & Menus ---
+            document.getElementById("logo-text").textContent = data.geral.nomeTopo;
+            const logoUrl = data.geral.logoUrl;
+            ["logo-img", "hero-logo-img", "skincare-logo", "parallax-logo", "footer-logo"].forEach(id => {
+                const el = document.getElementById(id);
+                if (el && el.src !== logoUrl) el.src = logoUrl;
+            });
+
+            const generalWaUrl = buildWhatsAppUrl(phone, data.geral.whatsappMsgGeral);
+            document.getElementById("header-wa-btn").href = generalWaUrl;
+            document.getElementById("mobile-wa-btn").href = generalWaUrl;
+
+            // Link de Laser no menu (só aparece quando a gaveta Laser está ligada!)
+            const navLaserDesktop = document.getElementById("nav-laser-desktop");
+            const navLaserMobile = document.getElementById("nav-laser-mobile");
+            const laserMenuText = data.laser.menuLabel || "Laser";
+            navLaserDesktop.textContent = laserMenuText;
+            navLaserMobile.textContent = laserMenuText;
+            if (data.laser.ativo) {
+                navLaserDesktop.classList.remove("hidden");
+                navLaserMobile.classList.remove("hidden");
+            } else {
+                navLaserDesktop.classList.add("hidden");
+                navLaserMobile.classList.add("hidden");
+            }
+
+            // --- Capa Inicial ---
+            const heroBg = document.getElementById("hero-bg-img");
+            if (heroBg.src !== data.capa.imagemFundo) heroBg.src = data.capa.imagemFundo;
+            document.getElementById("hero-title-line1").textContent = data.capa.linha1;
+            document.getElementById("hero-title-italic").textContent = data.capa.italico;
+            document.getElementById("hero-subtitle").textContent = data.capa.subtitulo;
+
+            // --- Sobre Mim ---
+            const sobreImg = document.getElementById("sobre-img");
+            if (sobreImg.src !== data.sobre.foto) sobreImg.src = data.sobre.foto;
+            document.getElementById("sobre-badge").textContent = data.sobre.etiqueta;
+            document.getElementById("sobre-title").innerHTML = nl2br(data.sobre.titulo);
+            document.getElementById("sobre-paragraphs").innerHTML = (data.sobre.paragrafos || [])
+                .filter(p => p.trim() !== "")
+                .map(p => `<p class="font-light leading-relaxed text-brand-dark/80">${escapeHtml(p)}</p>`)
+                .join("");
+
+            // --- Consultoria de Skincare ---
+            const skinImg = document.getElementById("skincare-img");
+            if (skinImg.src !== data.skincare.foto) skinImg.src = data.skincare.foto;
+            document.getElementById("skincare-title").innerHTML = nl2br(data.skincare.titulo);
+            document.getElementById("skincare-paragraphs").innerHTML = (data.skincare.paragrafos || [])
+                .filter(p => p.trim() !== "")
+                .map(p => `<p class="font-light text-brand-dark/80 text-sm text-justify">${escapeHtml(p)}</p>`)
+                .join("");
+            document.getElementById("skincare-wa-btn").href = buildWhatsAppUrl(phone, data.skincare.whatsappMsg);
+
+            // --- Faciais (Lista Dinâmica Nível 2) ---
+            const faciaisGrid = document.getElementById("faciais-grid");
+            faciaisGrid.innerHTML = (data.faciais || []).map(item => {
+                const waUrl = buildWhatsAppUrl(phone, item.whatsappMsg || `Olá! Gostaria de agendar *${item.titulo}*.`);
+                if (item.destaque) {
+                    return `
+                        <div class="bg-brand-dark p-8 shadow-lg rounded-sm flex flex-col h-full transform md:-translate-y-4 relative">
+                            ${item.etiqueta ? `<div class="text-brand-earth text-xs font-bold tracking-widest uppercase mb-1">${escapeHtml(item.etiqueta)}</div>` : ""}
+                            <h4 class="font-serif text-3xl text-brand-light mb-1">${escapeHtml(item.titulo)}</h4>
+                            ${item.subtitulo ? `<p class="text-brand-nude text-sm font-medium mb-6 italic">${escapeHtml(item.subtitulo)}</p>` : `<div class="mb-4"></div>`}
+                            <p class="font-light text-brand-light/80 text-sm mb-6 flex-grow">${escapeHtml(item.descricao)}</p>
+                            <a href="${waUrl}" target="_blank" class="text-brand-earth font-bold text-xs tracking-wider uppercase hover:text-white inline-flex items-center mb-6">
+                                Agendar <i data-feather="arrow-right" class="w-4 h-4 ml-1"></i>
+                            </a>
+                        </div>`;
+                }
+                return `
+                    <div class="bg-white p-8 shadow-sm border border-brand-nude/30 rounded-sm flex flex-col h-full relative">
+                        ${item.etiqueta ? `<div class="text-brand-earth text-xs font-bold tracking-widest uppercase mb-1">${escapeHtml(item.etiqueta)}</div>` : ""}
+                        <h4 class="font-serif text-2xl text-brand-dark mb-4">${escapeHtml(item.titulo)}</h4>
+                        ${item.subtitulo ? `<p class="text-brand-earth text-xs font-medium mb-3 italic">${escapeHtml(item.subtitulo)}</p>` : ""}
+                        <p class="font-light text-brand-dark/80 text-sm mb-6 flex-grow">${escapeHtml(item.descricao)}</p>
+                        <a href="${waUrl}" target="_blank" class="text-brand-earth font-bold text-xs tracking-wider uppercase hover:text-brand-dark inline-flex items-center mb-6">
+                            Agendar <i data-feather="arrow-right" class="w-4 h-4 ml-1"></i>
+                        </a>
+                    </div>`;
+            }).join("");
+
+            // --- Parallax ---
+            const parallaxImg = document.getElementById("parallax-img");
+            if (parallaxImg.src !== data.parallax.foto) parallaxImg.src = data.parallax.foto;
+
+            // --- Depoimentos (Reserva 3) ---
+            const depSection = document.getElementById("depoimentos");
+            if (data.depoimentos.ativo && data.depoimentos.itens.length > 0) {
+                depSection.classList.remove("hidden");
+                document.getElementById("depoimentos-section-title").textContent = data.depoimentos.titulo || "O que dizem as clientes";
+                document.getElementById("depoimentos-grid").innerHTML = data.depoimentos.itens.map(dep => {
+                    const stars = "★".repeat(Math.min(5, Math.max(1, Number(dep.estrelas) || 5)));
+                    return `
+                        <div class="bg-white p-7 rounded-sm border border-brand-nude/40 shadow-sm flex flex-col justify-between">
+                            <div>
+                                <div class="text-brand-earth text-sm tracking-widest mb-3">${stars}</div>
+                                <p class="font-light text-brand-dark/80 text-sm leading-relaxed italic mb-6">"${escapeHtml(dep.texto)}"</p>
+                            </div>
+                            <div class="pt-4 border-t border-brand-nude/30">
+                                <p class="font-serif text-base text-brand-dark font-semibold">${escapeHtml(dep.nome)}</p>
+                                ${dep.servico ? `<p class="text-[11px] uppercase tracking-wider text-brand-earth mt-0.5">${escapeHtml(dep.servico)}</p>` : ""}
+                            </div>
+                        </div>`;
+                }).join("");
+            } else {
+                depSection.classList.add("hidden");
+            }
+
+            // --- Corporais (Lista Dinâmica Nível 2) ---
+            document.getElementById("corporais-list").innerHTML = renderDualPhotoList(data.corporais || [], phone);
+
+            // --- Epilação (Lista Dinâmica Nível 2) ---
+            document.getElementById("epilacao-list").innerHTML = renderDualPhotoList(data.epilacao || [], phone);
+
+            // --- Depilação a Laser (Reserva 2) ---
+            const laserSection = document.getElementById("laser");
+            if (data.laser.ativo) {
+                laserSection.classList.remove("hidden");
+                document.getElementById("laser-img").src = data.laser.foto;
+                document.getElementById("laser-badge-float").textContent = data.laser.badge || "Novidade";
+                document.getElementById("laser-eyebrow").textContent = data.laser.eyebrow || "Alta Tecnologia";
+                document.getElementById("laser-title").innerHTML = nl2br(data.laser.titulo);
+                document.getElementById("laser-desc").textContent = data.laser.descricao;
+                document.getElementById("laser-highlights").innerHTML = (data.laser.destaques || [])
+                    .filter(d => d.trim() !== "")
+                    .map(d => `<li class="flex items-start gap-2.5"><span class="text-brand-earth mt-0.5">✦</span><span>${escapeHtml(d)}</span></li>`)
+                    .join("");
+                document.getElementById("laser-cta-label").textContent = data.laser.botaoTexto || "Agendar Avaliação";
+                document.getElementById("laser-wa-btn").href = buildWhatsAppUrl(phone, data.laser.whatsappMsg);
+            } else {
+                laserSection.classList.add("hidden");
+            }
+
+            // --- Blocos Extras Estilo Lego (Nível 3) ---
+            const customContainer = document.getElementById("custom-blocks-container");
+            const activeBlocks = (data.blocosExtras || []).filter(b => b.ativo !== false);
+            customContainer.innerHTML = activeBlocks.map(block => {
+                const waUrl = buildWhatsAppUrl(phone, block.whatsappMsg || `Olá! Gostaria de saber mais sobre *${block.titulo}*.`);
+                if (block.tipo === "banner") {
+                    const isDark = block.tema === "escuro";
+                    return `
+                        <section class="py-20 ${isDark ? "bg-brand-dark text-brand-light" : "bg-brand-nude/30 text-brand-dark"} border-t border-brand-nude/30">
+                            <div class="max-w-3xl mx-auto px-6 text-center space-y-5">
+                                ${block.etiqueta ? `<span class="text-brand-earth text-xs font-bold tracking-[0.25em] uppercase">${escapeHtml(block.etiqueta)}</span>` : ""}
+                                <h3 class="font-serif text-3xl md:text-4xl">${nl2br(block.titulo)}</h3>
+                                <p class="font-light text-sm leading-relaxed ${isDark ? "text-brand-light/80" : "text-brand-dark/80"}">${nl2br(block.texto)}</p>
+                                ${block.botaoTexto ? `
+                                    <div class="pt-3">
+                                        <a href="${waUrl}" target="_blank" class="inline-flex items-center gap-2 bg-brand-earth text-white px-8 py-3 rounded-full text-xs font-bold tracking-[0.18em] uppercase hover:bg-brand-dark transition-colors">
+                                            ${escapeHtml(block.botaoTexto)} <i data-feather="arrow-right" class="w-4 h-4"></i>
+                                        </a>
+                                    </div>` : ""}
+                            </div>
+                        </section>`;
+                }
+                if (block.tipo === "galeria") {
+                    const fotos = [block.foto1, block.foto2, block.foto3].filter(f => f && f.trim() !== "");
+                    return `
+                        <section class="py-20 bg-white border-t border-brand-nude/30">
+                            <div class="max-w-6xl mx-auto px-6">
+                                <div class="text-center mb-12">
+                                    ${block.etiqueta ? `<span class="text-brand-earth text-xs font-bold tracking-[0.25em] uppercase">${escapeHtml(block.etiqueta)}</span>` : ""}
+                                    <h3 class="font-serif text-3xl text-brand-dark mt-2 mb-3">${nl2br(block.titulo)}</h3>
+                                    ${block.texto ? `<p class="font-light text-sm text-brand-dark/75 max-w-2xl mx-auto">${nl2br(block.texto)}</p>` : ""}
+                                </div>
+                                <div class="grid md:grid-cols-${Math.max(1, fotos.length)} gap-6">
+                                    ${fotos.map(url => `<img src="${escapeHtml(url)}" alt="${escapeHtml(block.titulo)}" loading="lazy" decoding="async" class="w-full h-72 object-cover rounded-sm shadow-md">`).join("")}
+                                </div>
+                            </div>
+                        </section>`;
+                }
+                // Molde padrão: Foto + Texto + Botão
+                return `
+                    <section class="py-20 bg-brand-light border-t border-brand-nude/30">
+                        <div class="max-w-5xl mx-auto px-6 flex flex-col md:flex-row items-center gap-10">
+                            ${block.foto1 ? `
+                                <div class="md:w-1/2">
+                                    <img src="${escapeHtml(block.foto1)}" alt="${escapeHtml(block.titulo)}" loading="lazy" decoding="async" class="w-full h-72 md:h-[380px] object-cover rounded-sm shadow-lg">
+                                </div>` : ""}
+                            <div class="${block.foto1 ? "md:w-1/2" : "w-full max-w-2xl mx-auto text-center"} space-y-5">
+                                ${block.etiqueta ? `<span class="text-brand-earth text-xs font-bold tracking-[0.25em] uppercase">${escapeHtml(block.etiqueta)}</span>` : ""}
+                                <h3 class="font-serif text-3xl text-brand-dark leading-tight">${nl2br(block.titulo)}</h3>
+                                <p class="font-light text-sm text-brand-dark/80 leading-relaxed text-justify">${nl2br(block.texto)}</p>
+                                ${block.botaoTexto ? `
+                                    <a href="${waUrl}" target="_blank" class="text-brand-earth font-bold text-xs tracking-wider uppercase hover:text-brand-dark inline-flex items-center pt-2">
+                                        ${escapeHtml(block.botaoTexto)} <i data-feather="arrow-right" class="w-4 h-4 ml-1"></i>
+                                    </a>` : ""}
+                            </div>
+                        </div>
+                    </section>`;
+            }).join("");
+
+            // --- FAQ (Reserva 5) ---
+            const faqSection = document.getElementById("faq");
+            if (data.faq.ativo && data.faq.itens.length > 0) {
+                faqSection.classList.remove("hidden");
+                document.getElementById("faq-section-title").textContent = data.faq.titulo || "Perguntas Frequentes";
+                document.getElementById("faq-list").innerHTML = data.faq.itens.map(item => `
+                    <div class="faq-item py-5">
+                        <button type="button" class="faq-toggle w-full flex items-center justify-between gap-4 text-left">
+                            <span class="font-serif text-lg text-brand-dark">${escapeHtml(item.pergunta)}</span>
+                            <i data-feather="chevron-down" class="faq-chevron w-5 h-5 text-brand-earth flex-shrink-0 transition-transform duration-300"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p class="pt-3 text-sm font-light text-brand-dark/80 leading-relaxed">${nl2br(item.resposta)}</p>
+                        </div>
+                    </div>`).join("");
+
+                document.querySelectorAll(".faq-toggle").forEach(btn => {
+                    btn.addEventListener("click", () => {
+                        btn.closest(".faq-item").classList.toggle("open");
+                        setTimeout(recalcParallaxMetrics, 380);
+                    });
+                });
+            } else {
+                faqSection.classList.add("hidden");
+            }
+
+            // --- Rodapé ---
+            document.getElementById("footer-wa-btn").href = buildWhatsAppUrl(phone, data.geral.whatsappMsgRodape);
+            document.getElementById("footer-ig-link").href = data.geral.instagramUrl;
+            document.getElementById("footer-ig-handle").textContent = data.geral.instagramHandle;
+            document.getElementById("footer-pagamentos").innerHTML = (data.geral.pagamentos || [])
+                .filter(p => p.trim() !== "")
+                .map(p => `<li>• ${escapeHtml(p)}</li>`).join("");
+            document.getElementById("footer-horarios").innerHTML = (data.geral.horarios || [])
+                .filter(h => h.trim() !== "")
+                .map(h => `<p>${escapeHtml(h)}</p>`).join("");
+            document.getElementById("footer-copy").textContent = data.geral.copyright;
+
+            window.refreshIcons();
+            requestAnimationFrame(recalcParallaxMetrics);
+        }
+
+        function renderDualPhotoList(items, phone) {
+            return items.map((item, idx) => {
+                const reversed = idx % 2 === 1;
+                const waUrl = buildWhatsAppUrl(phone, item.whatsappMsg || `Olá! Gostaria de agendar *${item.titulo}*.`);
+                const hasPhoto2 = item.foto2 && item.foto2.trim() !== "";
+                const photosHtml = hasPhoto2
+                    ? `
+                        <div class="md:w-1/2 relative grid grid-cols-2 gap-4">
+                            <img src="${escapeHtml(item.foto1)}" alt="${escapeHtml(item.titulo)}" loading="lazy" decoding="async" class="w-full h-64 object-cover rounded-sm shadow-md ${reversed ? "mt-8" : ""}">
+                            <img src="${escapeHtml(item.foto2)}" alt="${escapeHtml(item.titulo)}" loading="lazy" decoding="async" class="w-full h-64 object-cover rounded-sm shadow-md ${reversed ? "" : "mt-8"}">
+                        </div>`
+                    : `
+                        <div class="md:w-1/2">
+                            <img src="${escapeHtml(item.foto1)}" alt="${escapeHtml(item.titulo)}" loading="lazy" decoding="async" class="w-full h-72 object-cover rounded-sm shadow-md">
+                        </div>`;
+
+                const paragraphsHtml = (item.paragrafos || [])
+                    .filter(p => p.trim() !== "")
+                    .map(p => `<p class="font-light text-brand-dark/80 text-sm mb-4 leading-relaxed text-justify">${escapeHtml(p)}</p>`)
+                    .join("");
+
+                return `
+                    <div class="flex flex-col ${reversed ? "md:flex-row-reverse" : "md:flex-row"} gap-10 items-center">
+                        ${photosHtml}
+                        <div class="md:w-1/2">
+                            <h4 class="font-serif text-3xl text-brand-dark mb-4">${nl2br(item.titulo)}</h4>
+                            ${paragraphsHtml}
+                            <a href="${waUrl}" target="_blank" class="text-brand-earth font-bold text-xs tracking-wider uppercase hover:text-brand-dark inline-flex items-center mt-2">
+                                Agendar Sessão <i data-feather="arrow-right" class="w-4 h-4 ml-1"></i>
+                            </a>
+                        </div>
+                    </div>`;
+            }).join("");
+        }
+
+        // ===================================================================== //
+        // 5. MOTOR DO PARALLAX GPU 60/120FPS (Zero Layout Thrashing!)           //
+        // ===================================================================== //
+        function recalcParallaxMetrics() {
+            const section = document.getElementById("parallax-section");
+            if (!section) return;
+            windowHeightCached = window.innerHeight;
+            const rect = section.getBoundingClientRect();
+            parallaxTopCached = rect.top + window.scrollY;
+            parallaxHeightCached = rect.height;
+        }
+
+        // ===================================================================== //
+        // 6. CARREGAMENTO DE DADOS (JSON publicado no GitHub + Rascunho Local)  //
+        // ===================================================================== //
+        async function loadInitialData() {
+            // 1. Verifica se há um rascunho de teste local no navegador
+            try {
+                const localRaw = localStorage.getItem(LOCAL_STORAGE_KEY);
+                if (localRaw) {
+                    siteData = mergeSiteData(JSON.parse(localRaw));
+                    renderSite(siteData);
+                    return;
+                }
+            } catch (e) {
+                console.warn("Aviso ao ler rascunho local:", e);
+            }
+
+            // 2. Renderiza imediatamente com os dados padrão (sem esperar rede!)
+            renderSite(siteData);
+
+            // 3. Busca o site-data.json oficial no GitHub Pages (se já tiver sido publicado)
+            try {
+                const resp = await fetch(`./site-data.json?v=${Date.now()}`);
+                if (resp.ok) {
+                    const remoteJson = await resp.json();
+                    siteData = mergeSiteData(remoteJson);
+                    renderSite(siteData);
+                }
+            } catch (e) {
+                // Ainda não existe site-data.json no repositório; segue com o padrão normalmente.
+            }
+        }
+
+        // ===================================================================== //
+        // 7. PAINEL ADMINISTRATIVO (3 NÍVEIS + UPLOAD + GITHUB API)             //
+        // ===================================================================== //
+        function openLoginModal() {
+            document.getElementById("admin-login-error").classList.add("hidden");
+            document.getElementById("admin-password-input").value = "";
+            document.getElementById("admin-login-modal").classList.remove("hidden");
+            setTimeout(() => document.getElementById("admin-password-input").focus(), 100);
+            window.refreshIcons();
+        }
+
+        function openAdminPanel() {
+            draftData = deepClone(siteData);
+            document.getElementById("admin-login-modal").classList.add("hidden");
+            document.getElementById("admin-panel").classList.remove("hidden");
+            document.body.style.overflow = "hidden";
+            switchAdminTab(currentAdminTab || "gavetas");
+        }
+
+        function closeAdminPanel() {
+            document.getElementById("admin-panel").classList.add("hidden");
+            document.body.style.overflow = "";
+        }
+
+        function switchAdminTab(tabName) {
+            currentAdminTab = tabName;
+            document.querySelectorAll(".admin-tab-btn").forEach(btn => {
+                const active = btn.dataset.tab === tabName;
+                btn.className = active
+                    ? "admin-tab-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-lg text-xs font-bold text-left transition-colors bg-brand-nude/45 text-brand-dark"
+                    : "admin-tab-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-lg text-xs font-medium text-left text-brand-dark/70 hover:bg-brand-light transition-colors";
+            });
+            renderAdminTab();
+        }
+
+        // Helper para gerar campo de foto com upload direto da galeria + compressor TinyPNG
+        function imageFieldHtml(label, value, bindPath) {
+            return `
+                <div class="space-y-1.5">
+                    <label class="block text-[11px] font-bold uppercase tracking-wider text-brand-dark/75">${escapeHtml(label)}</label>
+                    <div class="flex items-center gap-3 bg-brand-light/70 p-2.5 rounded-lg border border-brand-nude/70">
+                        <img src="${escapeHtml(value || "")}" alt="Prévia" class="w-14 h-14 rounded object-cover bg-brand-nude/40 flex-shrink-0 border border-brand-nude" data-preview-for="${bindPath}">
+                        <div class="flex-1 min-w-0 space-y-1.5">
+                            <input type="text" value="${escapeHtml(value || "")}" data-bind="${bindPath}" placeholder="Link da imagem ou escolha da galeria..." class="w-full px-3 py-1.5 rounded bg-white border border-brand-nude text-xs text-brand-dark focus:outline-none focus:border-brand-earth">
+                            <div class="flex items-center gap-2">
+                                <label class="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-brand-earth text-white text-[11px] font-bold cursor-pointer hover:bg-brand-dark transition-colors">
+                                    <i data-feather="image" class="w-3 h-3"></i>
+                                    <span>Escolher da Galeria</span>
+                                    <input type="file" accept="image/*" class="hidden admin-file-upload" data-upload-target="${bindPath}">
+                                </label>
+                                <span class="text-[10px] text-brand-dark/55 truncate" data-compress-info="${bindPath}">Otimização automática</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+        }
+
+        function setByPath(obj, path, value) {
+            const parts = path.split(".");
+            let ref = obj;
+            for (let i = 0; i < parts.length - 1; i++) {
+                const key = /^\d+$/.test(parts[i]) ? Number(parts[i]) : parts[i];
+                ref = ref[key];
+            }
+            const last = /^\d+$/.test(parts[parts.length - 1]) ? Number(parts[parts.length - 1]) : parts[parts.length - 1];
+            ref[last] = value;
+        }
+
+        function renderAdminTab() {
+            const container = document.getElementById("admin-tab-content");
+            const d = draftData;
+
+            if (currentAdminTab === "gavetas") {
+                container.innerHTML = `
+                    <div class="space-y-6">
+                        <div>
+                            <h3 class="font-serif text-2xl text-brand-dark">Gavetas Reserva (Liga / Desliga)</h3>
+                            <p class="text-xs text-brand-dark/65 mt-1">Ative ou oculte campanhas e novidades a qualquer momento sem quebrar o visual do site.</p>
+                        </div>
+
+                        <!-- GAVETA 1: PROMOÇÃO -->
+                        <div class="bg-white rounded-xl border border-brand-nude/80 p-5 shadow-sm space-y-4">
+                            <div class="flex items-center justify-between gap-4">
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="font-serif text-lg text-brand-dark">Faixa de Promoção no Topo</span>
+                                        <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${d.promo.ativo ? "bg-emerald-100 text-emerald-800" : "bg-brand-nude/50 text-brand-dark/60"}">${d.promo.ativo ? "Visível" : "Oculta"}</span>
+                                    </div>
+                                    <p class="text-xs text-brand-dark/60 mt-0.5">Ideal para combos da semana, Dia das Mães, Black Friday ou agenda aberta.</p>
+                                </div>
+                                <label class="ios-switch">
+                                    <input type="checkbox" ${d.promo.ativo ? "checked" : ""} data-bind-bool="promo.ativo" data-rerender="true">
+                                    <span class="ios-slider"></span>
+                                </label>
+                            </div>
+                            <div class="grid md:grid-cols-2 gap-3 pt-2 border-t border-brand-nude/40">
+                                <div class="md:col-span-2">
+                                    <label class="block text-[11px] font-bold uppercase tracking-wider text-brand-dark/70 mb-1">Texto da Promoção</label>
+                                    <input type="text" value="${escapeHtml(d.promo.texto)}" data-bind="promo.texto" class="w-full px-3.5 py-2 rounded-lg bg-brand-light/50 border border-brand-nude text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold uppercase tracking-wider text-brand-dark/70 mb-1">Texto do Botão</label>
+                                    <input type="text" value="${escapeHtml(d.promo.botaoTexto)}" data-bind="promo.botaoTexto" class="w-full px-3.5 py-2 rounded-lg bg-brand-light/50 border border-brand-nude text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold uppercase tracking-wider text-brand-dark/70 mb-1">Mensagem no WhatsApp</label>
+                                    <input type="text" value="${escapeHtml(d.promo.whatsappMsg)}" data-bind="promo.whatsappMsg" class="w-full px-3.5 py-2 rounded-lg bg-brand-light/50 border border-brand-nude text-xs">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- GAVETA 2: DEPILAÇÃO A LASER -->
+                        <div class="bg-white rounded-xl border border-brand-nude/80 p-5 shadow-sm space-y-4">
+                            <div class="flex items-center justify-between gap-4">
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="font-serif text-lg text-brand-dark">Seção Especial: Depilação a Laser</span>
+                                        <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${d.laser.ativo ? "bg-emerald-100 text-emerald-800" : "bg-brand-nude/50 text-brand-dark/60"}">${d.laser.ativo ? "Visível + Menu" : "Oculta"}</span>
+                                    </div>
+                                    <p class="text-xs text-brand-dark/60 mt-0.5">Quando ligada, adiciona automaticamente o item no menu superior e exibe a seção de destaque.</p>
+                                </div>
+                                <label class="ios-switch">
+                                    <input type="checkbox" ${d.laser.ativo ? "checked" : ""} data-bind-bool="laser.ativo" data-rerender="true">
+                                    <span class="ios-slider"></span>
+                                </label>
+                            </div>
+                            <div class="grid md:grid-cols-2 gap-3 pt-2 border-t border-brand-nude/40">
+                                <div>
+                                    <label class="block text-[11px] font-bold uppercase tracking-wider text-brand-dark/70 mb-1">Nome no Menu</label>
+                                    <input type="text" value="${escapeHtml(d.laser.menuLabel)}" data-bind="laser.menuLabel" class="w-full px-3.5 py-2 rounded-lg bg-brand-light/50 border border-brand-nude text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold uppercase tracking-wider text-brand-dark/70 mb-1">Etiqueta (Badge)</label>
+                                    <input type="text" value="${escapeHtml(d.laser.badge)}" data-bind="laser.badge" class="w-full px-3.5 py-2 rounded-lg bg-brand-light/50 border border-brand-nude text-xs">
+                                </div>
+                                <div class="md:col-span-2">
+                                    <label class="block text-[11px] font-bold uppercase tracking-wider text-brand-dark/70 mb-1">Título Principal</label>
+                                    <input type="text" value="${escapeHtml(d.laser.titulo)}" data-bind="laser.titulo" class="w-full px-3.5 py-2 rounded-lg bg-brand-light/50 border border-brand-nude text-xs">
+                                </div>
+                                <div class="md:col-span-2">
+                                    <label class="block text-[11px] font-bold uppercase tracking-wider text-brand-dark/70 mb-1">Descrição</label>
+                                    <textarea rows="3" data-bind="laser.descricao" class="w-full px-3.5 py-2 rounded-lg bg-brand-light/50 border border-brand-nude text-xs">${escapeHtml(d.laser.descricao)}</textarea>
+                                </div>
+                                <div class="md:col-span-2">
+                                    <label class="block text-[11px] font-bold uppercase tracking-wider text-brand-dark/70 mb-1">Destaques / Benefícios (1 por linha)</label>
+                                    <textarea rows="3" data-bind-lines="laser.destaques" class="w-full px-3.5 py-2 rounded-lg bg-brand-light/50 border border-brand-nude text-xs">${escapeHtml((d.laser.destaques || []).join("\n"))}</textarea>
+                                </div>
+                                <div class="md:col-span-2">
+                                    ${imageFieldHtml("Foto da Depilação a Laser", d.laser.foto, "laser.foto")}
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold uppercase tracking-wider text-brand-dark/70 mb-1">Texto do Botão</label>
+                                    <input type="text" value="${escapeHtml(d.laser.botaoTexto)}" data-bind="laser.botaoTexto" class="w-full px-3.5 py-2 rounded-lg bg-brand-light/50 border border-brand-nude text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold uppercase tracking-wider text-brand-dark/70 mb-1">Mensagem no WhatsApp</label>
+                                    <input type="text" value="${escapeHtml(d.laser.whatsappMsg)}" data-bind="laser.whatsappMsg" class="w-full px-3.5 py-2 rounded-lg bg-brand-light/50 border border-brand-nude text-xs">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- GAVETAS 3 E 5: DEPOIMENTOS & FAQ (Atalho rápido) -->
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="bg-white rounded-xl border border-brand-nude/80 p-5 shadow-sm flex items-center justify-between gap-4">
+                                <div>
+                                    <span class="font-serif text-base text-brand-dark block">Depoimentos de Clientes</span>
+                                    <p class="text-[11px] text-brand-dark/60 mt-0.5">Edite os textos na aba "Depoimentos & FAQ".</p>
+                                </div>
+                                <label class="ios-switch">
+                                    <input type="checkbox" ${d.depoimentos.ativo ? "checked" : ""} data-bind-bool="depoimentos.ativo" data-rerender="true">
+                                    <span class="ios-slider"></span>
+                                </label>
+                            </div>
+                            <div class="bg-white rounded-xl border border-brand-nude/80 p-5 shadow-sm flex items-center justify-between gap-4">
+                                <div>
+                                    <span class="font-serif text-base text-brand-dark block">Dúvidas Frequentes (FAQ)</span>
+                                    <p class="text-[11px] text-brand-dark/60 mt-0.5">Edite as perguntas na aba "Depoimentos & FAQ".</p>
+                                </div>
+                                <label class="ios-switch">
+                                    <input type="checkbox" ${d.faq.ativo ? "checked" : ""} data-bind-bool="faq.ativo" data-rerender="true">
+                                    <span class="ios-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>`;
+            } else if (currentAdminTab === "geral") {
+                container.innerHTML = `
+                    <div class="space-y-6">
+                        <div>
+                            <h3 class="font-serif text-2xl text-brand-dark">Capa, Sobre Mim & Contato</h3>
+                            <p class="text-xs text-brand-dark/65 mt-1">Altere o WhatsApp uma única vez aqui para atualizar todos os botões do site automaticamente.</p>
+                        </div>
+
+                        <!-- CONTATO E RODAPÉ -->
+                        <div class="bg-white rounded-xl border border-brand-nude/80 p-5 shadow-sm space-y-4">
+                            <h4 class="font-serif text-lg text-brand-dark border-b border-brand-nude/40 pb-2">Contato, Horários & Segurança</h4>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-[11px] font-bold uppercase tracking-wider text-brand-dark/70 mb-1">WhatsApp (com 55 + DDD)</label>
+                                    <input type="text" value="${escapeHtml(d.geral.whatsapp)}" data-bind="geral.whatsapp" placeholder="5516999999999" class="w-full px-3.5 py-2 rounded-lg bg-brand-light/50 border border-brand-nude text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold uppercase tracking-wider text-brand-dark/70 mb-1">@ do Instagram</label>
+                                    <input type="text" value="${escapeHtml(d.geral.instagramHandle)}" data-bind="geral.instagramHandle" class="w-full px-3.5 py-2 rounded-lg bg-brand-light/50 border border-brand-nude text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold uppercase tracking-wider text-brand-dark/70 mb-1">Formas de Pagamento (1 por linha)</label>
+                                    <textarea rows="3" data-bind-lines="geral.pagamentos" class="w-full px-3.5 py-2 rounded-lg bg-brand-light/50 border border-brand-nude text-xs">${escapeHtml((d.geral.pagamentos || []).join("\n"))}</textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold uppercase tracking-wider text-brand-dark/70 mb-1">Horários de Atendimento (1 por linha)</label>
+                                    <textarea rows="3" data-bind-lines="geral.horarios" class="w-full px-3.5 py-2 rounded-lg bg-brand-light/50 border border-brand-nude text-xs">${escapeHtml((d.geral.horarios || []).join("\n"))}</textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold uppercase tracking-wider text-brand-dark/70 mb-1">Senha deste Painel</label>
+                                    <input type="text" value="${escapeHtml(d.adminPassword)}" data-bind="adminPassword" class="w-full px-3.5 py-2 rounded-lg bg-brand-light/50 border border-brand-nude text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold uppercase tracking-wider text-brand-dark/70 mb-1">Nome no Topo (Menu)</label>
+                                    <input type="text" value="${escapeHtml(d.geral.nomeTopo)}" data-bind="geral.nomeTopo" class="w-full px-3.5 py-2 rounded-lg bg-brand-light/50 border border-brand-nude text-xs">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- CAPA INICIAL -->
+                        <div class="bg-white rounded-xl border border-brand-nude/80 p-5 shadow-sm space-y-4">
+                            <h4 class="font-serif text-lg text-brand-dark border-b border-brand-nude/40 pb-2">Capa Inicial</h4>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-[11px] font-bold uppercase tracking-wider text-brand-dark/70 mb-1">Frase Linha 1</label>
+                                    <input type="text" value="${escapeHtml(d.capa.linha1)}" data-bind="capa.linha1" class="w-full px-3.5 py-2 rounded-lg bg-brand-light/50 border border-brand-nude text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold uppercase tracking-wider text-brand-dark/70 mb-1">Palavra em Itálico</label>
+                                    <input type="text" value="${escapeHtml(d.capa.italico)}" data-bind="capa.italico" class="w-full px-3.5 py-2 rounded-lg bg-brand-light/50 border border-brand-nude text-xs">
+                                </div>
+                                <div class="md:col-span-2">
+                                    <label class="block text-[11px] font-bold uppercase tracking-wider text-brand-dark/70 mb-1">Subtítulo (Serviços em destaque)</label>
+                                    <input type="text" value="${escapeHtml(d.capa.subtitulo)}" data-bind="capa.subtitulo" class="w-full px-3.5 py-2 rounded-lg bg-brand-light/50 border border-brand-nude text-xs">
+                                </div>
+                                <div class="md:col-span-2">
+                                    ${imageFieldHtml("Foto de Fundo da Capa [IMG-CAPA]", d.capa.imagemFundo, "capa.imagemFundo")}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SOBRE MIM -->
+                        <div class="bg-white rounded-xl border border-brand-nude/80 p-5 shadow-sm space-y-4">
+                            <h4 class="font-serif text-lg text-brand-dark border-b border-brand-nude/40 pb-2">Sobre Mim (Apresentação)</h4>
+                            <div class="space-y-3">
+                                <div>
+                                    <label class="block text-[11px] font-bold uppercase tracking-wider text-brand-dark/70 mb-1">Título (use Enter para quebrar linha)</label>
+                                    <textarea rows="2" data-bind="sobre.titulo" class="w-full px-3.5 py-2 rounded-lg bg-brand-light/50 border border-brand-nude text-xs">${escapeHtml(d.sobre.titulo)}</textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold uppercase tracking-wider text-brand-dark/70 mb-1">Parágrafos (1 parágrafo por linha)</label>
+                                    <textarea rows="4" data-bind-lines="sobre.paragrafos" class="w-full px-3.5 py-2 rounded-lg bg-brand-light/50 border border-brand-nude text-xs">${escapeHtml((d.sobre.paragrafos || []).join("\n"))}</textarea>
+                                </div>
+                                ${imageFieldHtml("Foto da Ana Carolina [IMG-SOBRE] (Mantém efeito nuvem)", d.sobre.foto, "sobre.foto")}
+                            </div>
+                        </div>
+
+                        <!-- CONSULTORIA & PARALLAX -->
+                        <div class="bg-white rounded-xl border border-brand-nude/80 p-5 shadow-sm space-y-4">
+                            <h4 class="font-serif text-lg text-brand-dark border-b border-brand-nude/40 pb-2">Consultoria de Skincare & Parallax</h4>
+                            <div class="space-y-3">
+                                <div>
+                                    <label class="block text-[11px] font-bold uppercase tracking-wider text-brand-dark/70 mb-1">Título Consultoria</label>
+                                    <textarea rows="2" data-bind="skincare.titulo" class="w-full px-3.5 py-2 rounded-lg bg-brand-light/50 border border-brand-nude text-xs">${escapeHtml(d.skincare.titulo)}</textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold uppercase tracking-wider text-brand-dark/70 mb-1">Parágrafos Consultoria (1 por linha)</label>
+                                    <textarea rows="4" data-bind-lines="skincare.paragrafos" class="w-full px-3.5 py-2 rounded-lg bg-brand-light/50 border border-brand-nude text-xs">${escapeHtml((d.skincare.paragrafos || []).join("\n"))}</textarea>
+                                </div>
+                                ${imageFieldHtml("Foto da Consultoria [IMG-SKINCARE]", d.skincare.foto, "skincare.foto")}
+                                ${imageFieldHtml("Foto do Divisor Parallax [IMG-PARALLAX]", d.parallax.foto, "parallax.foto")}
+                            </div>
+                        </div>
+                    </div>`;
+            } else if (currentAdminTab === "servicos") {
+                container.innerHTML = `
+                    <div class="space-y-8">
+                        <div>
+                            <h3 class="font-serif text-2xl text-brand-dark">Serviços & Procedimentos (Nível 2)</h3>
+                            <p class="text-xs text-brand-dark/65 mt-1">Edite qualquer serviço existente ou clique em "+ Adicionar" para incluir novos procedimentos sem limite.</p>
+                        </div>
+
+                        <!-- FACIAIS -->
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <h4 class="font-serif text-xl text-brand-dark">Tratamentos Faciais (${d.faciais.length})</h4>
+                                <button type="button" id="add-facial-btn" class="inline-flex items-center gap-1.5 bg-brand-earth text-white px-3.5 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider hover:bg-brand-dark transition-colors">
+                                    <i data-feather="plus" class="w-3.5 h-3.5"></i> Adicionar Facial
+                                </button>
+                            </div>
+                            <div class="space-y-3">
+                                ${d.faciais.map((item, i) => `
+                                    <div class="bg-white rounded-xl border border-brand-nude/80 p-4 shadow-sm space-y-3">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <span class="text-xs font-bold text-brand-earth uppercase tracking-wider">Card #${i + 1}</span>
+                                            <div class="flex items-center gap-3">
+                                                <label class="inline-flex items-center gap-1.5 text-[11px] text-brand-dark/80 cursor-pointer">
+                                                    <input type="checkbox" ${item.destaque ? "checked" : ""} data-bind-bool="faciais.${i}.destaque" class="accent-brand-earth">
+                                                    <span>Card Escuro (Destaque)</span>
+                                                </label>
+                                                <button type="button" data-delete-list="faciais" data-delete-idx="${i}" class="text-red-500 hover:text-red-700 p-1" title="Remover">
+                                                    <i data-feather="trash-2" class="w-4 h-4"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="grid md:grid-cols-2 gap-3">
+                                            <input type="text" value="${escapeHtml(item.titulo)}" data-bind="faciais.${i}.titulo" placeholder="Nome do procedimento" class="px-3 py-2 rounded-lg bg-brand-light/50 border border-brand-nude text-xs font-medium">
+                                            <input type="text" value="${escapeHtml(item.subtitulo || "")}" data-bind="faciais.${i}.subtitulo" placeholder="Subtítulo opcional (ex: Limpeza + Spa)" class="px-3 py-2 rounded-lg bg-brand-light/50 border border-brand-nude text-xs">
+                                            <textarea rows="2" data-bind="faciais.${i}.descricao" placeholder="Descrição do procedimento" class="md:col-span-2 px-3 py-2 rounded-lg bg-brand-light/50 border border-brand-nude text-xs">${escapeHtml(item.descricao)}</textarea>
+                                            <input type="text" value="${escapeHtml(item.whatsappMsg || "")}" data-bind="faciais.${i}.whatsappMsg" placeholder="Mensagem automática do WhatsApp" class="md:col-span-2 px-3 py-2 rounded-lg bg-brand-light/50 border border-brand-nude text-xs">
+                                        </div>
+                                    </div>`).join("")}
+                            </div>
+                        </div>
+
+                        <!-- CORPORAIS -->
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <h4 class="font-serif text-xl text-brand-dark">Bem-Estar & Corporal (${d.corporais.length})</h4>
+                                <button type="button" id="add-corporal-btn" class="inline-flex items-center gap-1.5 bg-brand-earth text-white px-3.5 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider hover:bg-brand-dark transition-colors">
+                                    <i data-feather="plus" class="w-3.5 h-3.5"></i> Adicionar Corporal
+                                </button>
+                            </div>
+                            <div class="space-y-4">
+                                ${d.corporais.map((item, i) => `
+                                    <div class="bg-white rounded-xl border border-brand-nude/80 p-4 shadow-sm space-y-3">
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-xs font-bold text-brand-earth uppercase tracking-wider">Corporal #${i + 1}</span>
+                                            <button type="button" data-delete-list="corporais" data-delete-idx="${i}" class="text-red-500 hover:text-red-700 p-1" title="Remover">
+                                                <i data-feather="trash-2" class="w-4 h-4"></i>
+                                            </button>
+                                        </div>
+                                        <textarea rows="2" data-bind="corporais.${i}.titulo" placeholder="Título" class="w-full px-3 py-2 rounded-lg bg-brand-light/50 border border-brand-nude text-xs font-medium">${escapeHtml(item.titulo)}</textarea>
+                                        <textarea rows="3" data-bind-lines="corporais.${i}.paragrafos" placeholder="Parágrafos (1 por linha)" class="w-full px-3 py-2 rounded-lg bg-brand-light/50 border border-brand-nude text-xs">${escapeHtml((item.paragrafos || []).join("\n"))}</textarea>
+                                        <div class="grid md:grid-cols-2 gap-3">
+                                            ${imageFieldHtml("Foto 1", item.foto1, `corporais.${i}.foto1`)}
+                                            ${imageFieldHtml("Foto 2 (Opcional)", item.foto2, `corporais.${i}.foto2`)}
+                                        </div>
+                                        <input type="text" value="${escapeHtml(item.whatsappMsg || "")}" data-bind="corporais.${i}.whatsappMsg" placeholder="Mensagem do WhatsApp" class="w-full px-3 py-2 rounded-lg bg-brand-light/50 border border-brand-nude text-xs">
+                                    </div>`).join("")}
+                            </div>
+                        </div>
+
+                        <!-- EPILAÇÃO -->
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <h4 class="font-serif text-xl text-brand-dark">Epilação Corporal (${d.epilacao.length})</h4>
+                                <button type="button" id="add-epilacao-btn" class="inline-flex items-center gap-1.5 bg-brand-earth text-white px-3.5 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider hover:bg-brand-dark transition-colors">
+                                    <i data-feather="plus" class="w-3.5 h-3.5"></i> Adicionar Epilação
+                                </button>
+                            </div>
+                            <div class="space-y-4">
+                                ${d.epilacao.map((item, i) => `
+                                    <div class="bg-white rounded-xl border border-brand-nude/80 p-4 shadow-sm space-y-3">
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-xs font-bold text-brand-earth uppercase tracking-wider">Epilação #${i + 1}</span>
+                                            <button type="button" data-delete-list="epilacao" data-delete-idx="${i}" class="text-red-500 hover:text-red-700 p-1" title="Remover">
+                                                <i data-feather="trash-2" class="w-4 h-4"></i>
+                                            </button>
+                                        </div>
+                                        <input type="text" value="${escapeHtml(item.titulo)}" data-bind="epilacao.${i}.titulo" placeholder="Título (ex: Feminina)" class="w-full px-3 py-2 rounded-lg bg-brand-light/50 border border-brand-nude text-xs font-medium">
+                                        <textarea rows="3" data-bind-lines="epilacao.${i}.paragrafos" placeholder="Descrição" class="w-full px-3 py-2 rounded-lg bg-brand-light/50 border border-brand-nude text-xs">${escapeHtml((item.paragrafos || []).join("\n"))}</textarea>
+                                        <div class="grid md:grid-cols-2 gap-3">
+                                            ${imageFieldHtml("Foto 1", item.foto1, `epilacao.${i}.foto1`)}
+                                            ${imageFieldHtml("Foto 2 (Opcional)", item.foto2, `epilacao.${i}.foto2`)}
+                                        </div>
+                                        <input type="text" value="${escapeHtml(item.whatsappMsg || "")}" data-bind="epilacao.${i}.whatsappMsg" placeholder="Mensagem do WhatsApp" class="w-full px-3 py-2 rounded-lg bg-brand-light/50 border border-brand-nude text-xs">
+                                    </div>`).join("")}
+                            </div>
+                        </div>
+                    </div>`;
+            } else if (currentAdminTab === "social") {
+                container.innerHTML = `
+                    <div class="space-y-8">
+                        <div>
+                            <h3 class="font-serif text-2xl text-brand-dark">Depoimentos & Dúvidas Frequentes</h3>
+                            <p class="text-xs text-brand-dark/65 mt-1">Adicione elogios reais de clientes e responda dúvidas comuns antes do clique no WhatsApp.</p>
+                        </div>
+
+                        <!-- DEPOIMENTOS -->
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between flex-wrap gap-2">
+                                <div class="flex items-center gap-3">
+                                    <h4 class="font-serif text-xl text-brand-dark">Depoimentos</h4>
+                                    <label class="ios-switch">
+                                        <input type="checkbox" ${d.depoimentos.ativo ? "checked" : ""} data-bind-bool="depoimentos.ativo" data-rerender="true">
+                                        <span class="ios-slider"></span>
+                                    </label>
+                                </div>
+                                <button type="button" id="add-dep-btn" class="inline-flex items-center gap-1.5 bg-brand-earth text-white px-3.5 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider hover:bg-brand-dark">
+                                    <i data-feather="plus" class="w-3.5 h-3.5"></i> Novo Depoimento
+                                </button>
+                            </div>
+                            <div class="space-y-3">
+                                ${d.depoimentos.itens.map((dep, i) => `
+                                    <div class="bg-white rounded-xl border border-brand-nude/80 p-4 shadow-sm space-y-2.5">
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-xs font-bold text-brand-earth uppercase">Depoimento #${i + 1}</span>
+                                            <button type="button" data-delete-sublist="depoimentos" data-delete-idx="${i}" class="text-red-500 hover:text-red-700 p-1">
+                                                <i data-feather="trash-2" class="w-4 h-4"></i>
+                                            </button>
+                                        </div>
+                                        <div class="grid md:grid-cols-2 gap-2.5">
+                                            <input type="text" value="${escapeHtml(dep.nome)}" data-bind="depoimentos.itens.${i}.nome" placeholder="Nome da cliente" class="px-3 py-2 rounded-lg bg-brand-light/50 border border-brand-nude text-xs">
+                                            <input type="text" value="${escapeHtml(dep.servico || "")}" data-bind="depoimentos.itens.${i}.servico" placeholder="Procedimento feito" class="px-3 py-2 rounded-lg bg-brand-light/50 border border-brand-nude text-xs">
+                                        </div>
+                                        <textarea rows="2" data-bind="depoimentos.itens.${i}.texto" placeholder="Comentário da cliente..." class="w-full px-3 py-2 rounded-lg bg-brand-light/50 border border-brand-nude text-xs">${escapeHtml(dep.texto)}</textarea>
+                                    </div>`).join("")}
+                            </div>
+                        </div>
+
+                        <!-- FAQ -->
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between flex-wrap gap-2">
+                                <div class="flex items-center gap-3">
+                                    <h4 class="font-serif text-xl text-brand-dark">Dúvidas Frequentes (FAQ)</h4>
+                                    <label class="ios-switch">
+                                        <input type="checkbox" ${d.faq.ativo ? "checked" : ""} data-bind-bool="faq.ativo" data-rerender="true">
+                                        <span class="ios-slider"></span>
+                                    </label>
+                                </div>
+                                <button type="button" id="add-faq-btn" class="inline-flex items-center gap-1.5 bg-brand-earth text-white px-3.5 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider hover:bg-brand-dark">
+                                    <i data-feather="plus" class="w-3.5 h-3.5"></i> Nova Pergunta
+                                </button>
+                            </div>
+                            <div class="space-y-3">
+                                ${d.faq.itens.map((item, i) => `
+                                    <div class="bg-white rounded-xl border border-brand-nude/80 p-4 shadow-sm space-y-2.5">
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-xs font-bold text-brand-earth uppercase">Pergunta #${i + 1}</span>
+                                            <button type="button" data-delete-sublist="faq" data-delete-idx="${i}" class="text-red-500 hover:text-red-700 p-1">
+                                                <i data-feather="trash-2" class="w-4 h-4"></i>
+                                            </button>
+                                        </div>
+                                        <input type="text" value="${escapeHtml(item.pergunta)}" data-bind="faq.itens.${i}.pergunta" placeholder="Pergunta frequente..." class="w-full px-3 py-2 rounded-lg bg-brand-light/50 border border-brand-nude text-xs font-medium">
+                                        <textarea rows="2" data-bind="faq.itens.${i}.resposta" placeholder="Resposta clara..." class="w-full px-3 py-2 rounded-lg bg-brand-light/50 border border-brand-nude text-xs">${escapeHtml(item.resposta)}</textarea>
+                                    </div>`).join("")}
+                            </div>
+                        </div>
+                    </div>`;
+            } else if (currentAdminTab === "blocos") {
+                container.innerHTML = `
+                    <div class="space-y-6">
+                        <div class="bg-brand-nude/30 border border-brand-nude rounded-xl p-4">
+                            <h3 class="font-serif text-xl text-brand-dark">Área Livre • Blocos Estilo "Lego" (Nível 3)</h3>
+                            <p class="text-xs text-brand-dark/75 mt-1">Espaço avançado 100% opcional. Crie novas seções abaixo da Epilação/Laser usando moldes prontos com a identidade da marca, e reordene como quiser. Se não precisar, basta deixar vazio!</p>
+                            <div class="flex flex-wrap gap-2 mt-4">
+                                <button type="button" data-add-block="foto-texto" class="inline-flex items-center gap-1.5 bg-brand-earth text-white px-3.5 py-2 rounded-lg text-[11px] font-bold uppercase tracking-wider hover:bg-brand-dark">
+                                    <i data-feather="plus" class="w-3.5 h-3.5"></i> Molde Foto + Texto
+                                </button>
+                                <button type="button" data-add-block="banner" class="inline-flex items-center gap-1.5 bg-brand-dark text-white px-3.5 py-2 rounded-lg text-[11px] font-bold uppercase tracking-wider hover:bg-brand-earth">
+                                    <i data-feather="plus" class="w-3.5 h-3.5"></i> Molde Banner Destaque
+                                </button>
+                                <button type="button" data-add-block="galeria" class="inline-flex items-center gap-1.5 bg-white text-brand-dark border border-brand-earth px-3.5 py-2 rounded-lg text-[11px] font-bold uppercase tracking-wider hover:bg-brand-nude/40">
+                                    <i data-feather="plus" class="w-3.5 h-3.5"></i> Molde Galeria (3 Fotos)
+                                </button>
+                            </div>
+                        </div>
+
+                        ${d.blocosExtras.length === 0
+                            ? `<div class="text-center py-10 border-2 border-dashed border-brand-nude rounded-xl text-brand-dark/50 text-xs">Nenhum bloco extra criado ainda. O site segue com o layout padrão limpo.</div>`
+                            : d.blocosExtras.map((b, i) => `
+                                <div class="bg-white rounded-xl border border-brand-nude/80 p-5 shadow-sm space-y-3">
+                                    <div class="flex items-center justify-between gap-2 border-b border-brand-nude/40 pb-2.5">
+                                        <div class="flex items-center gap-2">
+                                            <span class="text-xs font-bold text-brand-earth uppercase">Bloco #${i + 1} (${escapeHtml(b.tipo)})</span>
+                                            <span class="text-[10px] px-2 py-0.5 rounded-full ${b.ativo !== false ? "bg-emerald-100 text-emerald-800" : "bg-brand-nude/50 text-brand-dark/60"}">${b.ativo !== false ? "Visível" : "Oculto"}</span>
+                                        </div>
+                                        <div class="flex items-center gap-1.5">
+                                            <button type="button" data-move-block="${i}" data-dir="-1" class="p-1.5 rounded hover:bg-brand-light text-brand-dark/70" title="Subir"><i data-feather="arrow-up" class="w-3.5 h-3.5"></i></button>
+                                            <button type="button" data-move-block="${i}" data-dir="1" class="p-1.5 rounded hover:bg-brand-light text-brand-dark/70" title="Descer"><i data-feather="arrow-down" class="w-3.5 h-3.5"></i></button>
+                                            <label class="ios-switch scale-75">
+                                                <input type="checkbox" ${b.ativo !== false ? "checked" : ""} data-bind-bool="blocosExtras.${i}.ativo" data-rerender="true">
+                                                <span class="ios-slider"></span>
+                                            </label>
+                                            <button type="button" data-delete-list="blocosExtras" data-delete-idx="${i}" class="p-1.5 text-red-500 hover:text-red-700" title="Excluir"><i data-feather="trash-2" class="w-4 h-4"></i></button>
+                                        </div>
+                                    </div>
+                                    <div class="grid md:grid-cols-2 gap-3">
+                                        <input type="text" value="${escapeHtml(b.etiqueta || "")}" data-bind="blocosExtras.${i}.etiqueta" placeholder="Etiqueta pequena (ex: Especial)" class="px-3 py-2 rounded-lg bg-brand-light/50 border border-brand-nude text-xs">
+                                        <input type="text" value="${escapeHtml(b.titulo || "")}" data-bind="blocosExtras.${i}.titulo" placeholder="Título da seção" class="px-3 py-2 rounded-lg bg-brand-light/50 border border-brand-nude text-xs font-medium">
+                                        <textarea rows="3" data-bind="blocosExtras.${i}.texto" placeholder="Texto principal..." class="md:col-span-2 px-3 py-2 rounded-lg bg-brand-light/50 border border-brand-nude text-xs">${escapeHtml(b.texto || "")}</textarea>
+                                        ${b.tipo === "banner" ? `
+                                            <select data-bind="blocosExtras.${i}.tema" class="px-3 py-2 rounded-lg bg-brand-light/50 border border-brand-nude text-xs">
+                                                <option value="escuro" ${b.tema === "escuro" ? "selected" : ""}>Fundo Marrom Escuro (Elegante)</option>
+                                                <option value="claro" ${b.tema !== "escuro" ? "selected" : ""}>Fundo Bege Claro</option>
+                                            </select>` : ""}
+                                        ${b.tipo !== "galeria" ? `
+                                            <input type="text" value="${escapeHtml(b.botaoTexto || "")}" data-bind="blocosExtras.${i}.botaoTexto" placeholder="Texto do botão (ou deixe vazio)" class="px-3 py-2 rounded-lg bg-brand-light/50 border border-brand-nude text-xs">
+                                            <input type="text" value="${escapeHtml(b.whatsappMsg || "")}" data-bind="blocosExtras.${i}.whatsappMsg" placeholder="Mensagem do WhatsApp" class="md:col-span-2 px-3 py-2 rounded-lg bg-brand-light/50 border border-brand-nude text-xs">` : ""}
+                                    </div>
+                                    ${b.tipo === "foto-texto" ? imageFieldHtml("Foto do Bloco", b.foto1, `blocosExtras.${i}.foto1`) : ""}
+                                    ${b.tipo === "galeria" ? `
+                                        <div class="grid md:grid-cols-3 gap-3">
+                                            ${imageFieldHtml("Foto 1", b.foto1, `blocosExtras.${i}.foto1`)}
+                                            ${imageFieldHtml("Foto 2", b.foto2, `blocosExtras.${i}.foto2`)}
+                                            ${imageFieldHtml("Foto 3", b.foto3, `blocosExtras.${i}.foto3`)}
+                                        </div>` : ""}
+                                </div>`).join("")}
+                    </div>`;
+            } else if (currentAdminTab === "publicar") {
+                const gh = getGithubConfig();
+                container.innerHTML = `
+                    <div class="space-y-6">
+                        <div>
+                            <h3 class="font-serif text-2xl text-brand-dark">Publicação Oficial no GitHub</h3>
+                            <p class="text-xs text-brand-dark/65 mt-1">Conecte o repositório uma única vez no celular/PC da Carol. Depois disso, basta clicar em <strong>"Publicar Oficial"</strong> para atualizar o site para todos os clientes — com envio automático das fotos da galeria!</p>
+                        </div>
+
+                        <div class="bg-white rounded-xl border border-brand-nude/80 p-5 shadow-sm space-y-4">
+                            <h4 class="font-serif text-lg text-brand-dark border-b border-brand-nude/40 pb-2">Conexão Direta com o GitHub (Opcional)</h4>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-[11px] font-bold uppercase tracking-wider text-brand-dark/70 mb-1">Usuário do GitHub</label>
+                                    <input id="gh-owner" type="text" value="${escapeHtml(gh.owner)}" placeholder="ex: dxebeec" class="w-full px-3.5 py-2 rounded-lg bg-brand-light/50 border border-brand-nude text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold uppercase tracking-wider text-brand-dark/70 mb-1">Nome do Repositório</label>
+                                    <input id="gh-repo" type="text" value="${escapeHtml(gh.repo)}" placeholder="ex: dxebeec.github.io" class="w-full px-3.5 py-2 rounded-lg bg-brand-light/50 border border-brand-nude text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold uppercase tracking-wider text-brand-dark/70 mb-1">Branch (Ramo)</label>
+                                    <input id="gh-branch" type="text" value="${escapeHtml(gh.branch || "main")}" placeholder="main" class="w-full px-3.5 py-2 rounded-lg bg-brand-light/50 border border-brand-nude text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold uppercase tracking-wider text-brand-dark/70 mb-1">Token de Acesso (Fine-Grained PAT)</label>
+                                    <input id="gh-token" type="password" value="${escapeHtml(gh.token)}" placeholder="github_pat_..." class="w-full px-3.5 py-2 rounded-lg bg-brand-light/50 border border-brand-nude text-xs">
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-3 pt-2">
+                                <button type="button" id="save-gh-cfg-btn" class="bg-brand-dark text-white px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider hover:bg-brand-earth transition-colors">
+                                    Salvar Conexão neste Aparelho
+                                </button>
+                                <button type="button" id="publish-gh-main-btn" class="bg-brand-earth text-white px-5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider hover:bg-brand-dark transition-colors inline-flex items-center gap-2">
+                                    <i data-feather="upload-cloud" class="w-4 h-4"></i>
+                                    <span>Publicar Agora no Site Oficial</span>
+                                </button>
+                            </div>
+                            <p class="text-[11px] text-brand-dark/55">O Token fica salvo apenas neste navegador e nunca é enviado para terceiros — ele fala direto com a API oficial do GitHub.</p>
+                        </div>
+
+                        <!-- BACKUP E RESET -->
+                        <div class="bg-white rounded-xl border border-brand-nude/80 p-5 shadow-sm space-y-4">
+                            <h4 class="font-serif text-lg text-brand-dark border-b border-brand-nude/40 pb-2">Backup Manual & Restauração</h4>
+                            <div class="flex flex-wrap gap-3">
+                                <button type="button" id="export-json-btn" class="inline-flex items-center gap-2 bg-brand-light border border-brand-earth text-brand-dark px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider hover:bg-brand-nude/40">
+                                    <i data-feather="download" class="w-4 h-4 text-brand-earth"></i> Baixar site-data.json
+                                </button>
+                                <button type="button" id="reset-default-btn" class="inline-flex items-center gap-2 bg-red-50 border border-red-200 text-red-700 px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider hover:bg-red-100">
+                                    <i data-feather="rotate-ccw" class="w-4 h-4"></i> Restaurar Padrão Original
+                                </button>
+                            </div>
+                        </div>
+                    </div>`;
+            }
+
+            bindAdminEvents();
+            window.refreshIcons();
+        }
+
+        function bindAdminEvents() {
+            const container = document.getElementById("admin-tab-content");
+
+            // Inputs de texto e select
+            container.querySelectorAll("[data-bind]").forEach(el => {
+                el.addEventListener("input", () => {
+                    setByPath(draftData, el.dataset.bind, el.value);
+                    const preview = container.querySelector(`[data-preview-for="${el.dataset.bind}"]`);
+                    if (preview) preview.src = el.value;
+                });
+            });
+
+            // Textareas de múltiplas linhas (arrays)
+            container.querySelectorAll("[data-bind-lines]").forEach(el => {
+                el.addEventListener("input", () => {
+                    const lines = el.value.split("\n").map(l => l.trim()).filter(Boolean);
+                    setByPath(draftData, el.dataset.bindLines, lines);
+                });
+            });
+
+            // Checkboxes / Switches
+            container.querySelectorAll("[data-bind-bool]").forEach(el => {
+                el.addEventListener("change", () => {
+                    setByPath(draftData, el.dataset.bindBool, el.checked);
+                    if (el.dataset.rerender) renderAdminTab();
+                });
+            });
+
+            // Upload de imagens da galeria com compressão automática estilo TinyPNG
+            container.querySelectorAll(".admin-file-upload").forEach(input => {
+                input.addEventListener("change", async (e) => {
+                    const file = e.target.files && e.target.files[0];
+                    if (!file) return;
+                    const path = input.dataset.uploadTarget;
+                    const infoEl = container.querySelector(`[data-compress-info="${path}"]`);
+                    if (infoEl) infoEl.textContent = "Otimizando imagem...";
+                    try {
+                        const result = await compressImageFile(file);
+                        setByPath(draftData, path, result.dataUrl);
+                        const textInput = container.querySelector(`[data-bind="${path}"]`);
+                        const preview = container.querySelector(`[data-preview-for="${path}"]`);
+                        if (textInput) textInput.value = result.dataUrl;
+                        if (preview) preview.src = result.dataUrl;
+                        if (infoEl) infoEl.textContent = `Otimizada: ${result.originalKB}KB → ${result.compressedKB}KB`;
+                        showToast(`Foto otimizada (${result.originalKB}KB → ${result.compressedKB}KB)!`);
+                    } catch (err) {
+                        if (infoEl) infoEl.textContent = "Erro ao otimizar";
+                        showToast("Não foi possível processar essa imagem.", "error");
+                    }
+                });
+            });
+
+            // Botões de adicionar itens nas listas (Nível 2)
+            const addFacialBtn = document.getElementById("add-facial-btn");
+            if (addFacialBtn) {
+                addFacialBtn.addEventListener("click", () => {
+                    draftData.faciais.push({
+                        id: generateId("fac"),
+                        titulo: "Novo Tratamento Facial",
+                        subtitulo: "",
+                        etiqueta: "",
+                        destaque: false,
+                        descricao: "Descreva os benefícios deste novo procedimento facial.",
+                        whatsappMsg: "Olá! Vi o novo tratamento facial no site e gostaria de agendar."
+                    });
+                    renderAdminTab();
+                });
+            }
+
+            const addCorporalBtn = document.getElementById("add-corporal-btn");
+            if (addCorporalBtn) {
+                addCorporalBtn.addEventListener("click", () => {
+                    draftData.corporais.push({
+                        id: generateId("corp"),
+                        titulo: "Novo Procedimento Corporal",
+                        paragrafos: ["Descreva como funciona a sessão e os resultados proporcionados."],
+                        foto1: "https://i.imgur.com/1TM18q1.jpg",
+                        foto2: "",
+                        whatsappMsg: "Olá! Gostaria de agendar esse procedimento corporal."
+                    });
+                    renderAdminTab();
+                });
+            }
+
+            const addEpilBtn = document.getElementById("add-epilacao-btn");
+            if (addEpilBtn) {
+                addEpilBtn.addEventListener("click", () => {
+                    draftData.epilacao.push({
+                        id: generateId("epil"),
+                        titulo: "Nova Opção de Epilação",
+                        paragrafos: ["Descreva os detalhes e benefícios."],
+                        foto1: "https://i.imgur.com/B0YnZh2.jpg",
+                        foto2: "",
+                        whatsappMsg: "Olá! Gostaria de agendar uma sessão de epilação."
+                    });
+                    renderAdminTab();
+                });
+            }
+
+            const addDepBtn = document.getElementById("add-dep-btn");
+            if (addDepBtn) {
+                addDepBtn.addEventListener("click", () => {
+                    draftData.depoimentos.itens.push({
+                        id: generateId("dep"),
+                        nome: "Nome da Cliente",
+                        servico: "Procedimento",
+                        texto: "Escreva aqui o depoimento real da cliente.",
+                        estrelas: 5
+                    });
+                    renderAdminTab();
+                });
+            }
+
+            const addFaqBtn = document.getElementById("add-faq-btn");
+            if (addFaqBtn) {
+                addFaqBtn.addEventListener("click", () => {
+                    draftData.faq.itens.push({
+                        id: generateId("faq"),
+                        pergunta: "Nova pergunta frequente?",
+                        resposta: "Escreva aqui a resposta completa."
+                    });
+                    renderAdminTab();
+                });
+            }
+
+            // Excluir itens de listas principais
+            container.querySelectorAll("[data-delete-list]").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const listName = btn.dataset.deleteList;
+                    const idx = Number(btn.dataset.deleteIdx);
+                    showConfirm("Remover item?", "Este item será removido da sua lista. Você poderá salvar ou cancelar depois.", () => {
+                        draftData[listName].splice(idx, 1);
+                        renderAdminTab();
+                    });
+                });
+            });
+
+            // Excluir itens de sublistas (Depoimentos / FAQ)
+            container.querySelectorAll("[data-delete-sublist]").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const listName = btn.dataset.deleteSublist;
+                    const idx = Number(btn.dataset.deleteIdx);
+                    showConfirm("Remover item?", "Deseja excluir este item da lista?", () => {
+                        draftData[listName].itens.splice(idx, 1);
+                        renderAdminTab();
+                    });
+                });
+            });
+
+            // Nível 3: Adicionar Blocos Lego
+            container.querySelectorAll("[data-add-block]").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const tipo = btn.dataset.addBlock;
+                    draftData.blocosExtras.push({
+                        id: generateId("blk"),
+                        tipo,
+                        ativo: true,
+                        tema: "escuro",
+                        etiqueta: "Especial",
+                        titulo: tipo === "galeria" ? "Nosso Espaço & Resultados" : "Novo Lançamento",
+                        texto: "Escreva os detalhes desta novidade ou campanha especial.",
+                        botaoTexto: tipo === "galeria" ? "" : "Saiba Mais no WhatsApp",
+                        whatsappMsg: "Olá! Vi essa novidade no site e gostaria de mais informações.",
+                        foto1: "https://i.imgur.com/x5uyJvN.png",
+                        foto2: tipo === "galeria" ? "https://i.imgur.com/1TM18q1.jpg" : "",
+                        foto3: tipo === "galeria" ? "https://i.imgur.com/ziZ5Gun.jpg" : ""
+                    });
+                    renderAdminTab();
+                });
+            });
+
+            // Reordenar Blocos Lego
+            container.querySelectorAll("[data-move-block]").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const idx = Number(btn.dataset.moveBlock);
+                    const dir = Number(btn.dataset.dir);
+                    const target = idx + dir;
+                    if (target < 0 || target >= draftData.blocosExtras.length) return;
+                    const temp = draftData.blocosExtras[idx];
+                    draftData.blocosExtras[idx] = draftData.blocosExtras[target];
+                    draftData.blocosExtras[target] = temp;
+                    renderAdminTab();
+                });
+            });
+
+            // Aba Publicar: Salvar credenciais GitHub / Publicar / Backup / Reset
+            const saveGhBtn = document.getElementById("save-gh-cfg-btn");
+            if (saveGhBtn) {
+                saveGhBtn.addEventListener("click", () => {
+                    saveGithubConfigFromInputs();
+                    showToast("Conexão GitHub salva neste aparelho!");
+                });
+            }
+
+            const pubMainBtn = document.getElementById("publish-gh-main-btn");
+            if (pubMainBtn) {
+                pubMainBtn.addEventListener("click", () => {
+                    saveGithubConfigFromInputs();
+                    publishToGitHub();
+                });
+            }
+
+            const exportBtn = document.getElementById("export-json-btn");
+            if (exportBtn) {
+                exportBtn.addEventListener("click", () => {
+                    const blob = new Blob([JSON.stringify(draftData, null, 2)], { type: "application/json" });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement("a");
+                    a.href = url;
+                    a.download = "site-data.json";
+                    a.click();
+                    URL.revokeObjectURL(url);
+                    showToast("Arquivo site-data.json baixado!");
+                });
+            }
+
+            const resetBtn = document.getElementById("reset-default-btn");
+            if (resetBtn) {
+                resetBtn.addEventListener("click", () => {
+                    showConfirm("Restaurar padrão original?", "Isso apaga os testes locais e volta o site exatamente para o conteúdo original.", () => {
+                        localStorage.removeItem(LOCAL_STORAGE_KEY);
+                        siteData = deepClone(DEFAULT_SITE_DATA);
+                        draftData = deepClone(DEFAULT_SITE_DATA);
+                        renderSite(siteData);
+                        renderAdminTab();
+                        showToast("Site restaurado para o padrão original!", "info");
+                    });
+                });
+            }
+        }
+
+        // ===================================================================== //
+        // 8. INTEGRAÇÃO REAL COM GITHUB API (Upload de Fotos + site-data.json)  //
+        // ===================================================================== //
+        function getGithubConfig() {
+            try {
+                return JSON.parse(localStorage.getItem(GITHUB_CONFIG_KEY) || "{}") || {};
+            } catch {
+                return {};
+            }
+        }
+
+        function saveGithubConfigFromInputs() {
+            const ownerEl = document.getElementById("gh-owner");
+            if (!ownerEl) return;
+            const cfg = {
+                owner: ownerEl.value.trim(),
+                repo: document.getElementById("gh-repo").value.trim(),
+                branch: document.getElementById("gh-branch").value.trim() || "main",
+                token: document.getElementById("gh-token").value.trim()
+            };
+            localStorage.setItem(GITHUB_CONFIG_KEY, JSON.stringify(cfg));
+        }
+
+        async function githubPutFile(cfg, filePath, base64Content, commitMsg) {
+            const apiUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${filePath}`;
+            const headers = {
+                "Authorization": `Bearer ${cfg.token}`,
+                "Accept": "application/vnd.github+json",
+                "Content-Type": "application/json"
+            };
+
+            let sha = null;
+            const checkResp = await fetch(`${apiUrl}?ref=${encodeURIComponent(cfg.branch)}`, { headers });
+            if (checkResp.ok) {
+                const existing = await checkResp.json();
+                sha = existing.sha;
+            }
+
+            const body = {
+                message: commitMsg,
+                content: base64Content,
+                branch: cfg.branch
+            };
+            if (sha) body.sha = sha;
+
+            const putResp = await fetch(apiUrl, {
+                method: "PUT",
+                headers,
+                body: JSON.stringify(body)
+            });
+
+            if (!putResp.ok) {
+                const errData = await putResp.json().catch(() => ({}));
+                throw new Error(errData.message || `Erro GitHub (${putResp.status})`);
+            }
+            return putResp.json();
+        }
+
+        // Encontra qualquer foto nova (DataURL da galeria) e sobe automaticamente para pasta /uploads no GitHub!
+        async function uploadEmbeddedImagesToGitHub(obj, cfg) {
+            if (typeof obj === "string" && obj.startsWith("data:image/")) {
+                const match = obj.match(/^data:image\/([a-zA-Z0-9+]+);base64,(.+)$/);
+                if (!match) return obj;
+                const ext = match[1] === "jpeg" ? "jpg" : match[1];
+                const base64Body = match[2];
+                const fileName = `uploads/img-${Date.now()}-${Math.floor(Math.random() * 9999)}.${ext}`;
+                await githubPutFile(cfg, fileName, base64Body, `Upload imagem otimizada: ${fileName}`);
+                return `./${fileName}`;
+            }
+            if (Array.isArray(obj)) {
+                for (let i = 0; i < obj.length; i++) {
+                    obj[i] = await uploadEmbeddedImagesToGitHub(obj[i], cfg);
+                }
+            } else if (obj && typeof obj === "object") {
+                for (const key of Object.keys(obj)) {
+                    obj[key] = await uploadEmbeddedImagesToGitHub(obj[key], cfg);
+                }
+            }
+            return obj;
+        }
+
+        function utf8ToBase64(str) {
+            const bytes = new TextEncoder().encode(str);
+            let binary = "";
+            bytes.forEach(b => { binary += String.fromCharCode(b); });
+            return btoa(binary);
+        }
+
+        async function publishToGitHub() {
+            const cfg = getGithubConfig();
+            if (!cfg.owner || !cfg.repo || !cfg.token) {
+                switchAdminTab("publicar");
+                showToast("Preencha os dados do GitHub abaixo para publicar oficialmente.", "info");
+                return;
+            }
+
+            const statusText = document.getElementById("admin-status-text");
+            if (statusText) statusText.textContent = "Publicando no GitHub...";
+            showToast("Enviando atualizações para o GitHub...", "info");
+
+            try {
+                const payload = deepClone(draftData);
+                await uploadEmbeddedImagesToGitHub(payload, cfg);
+                const jsonBase64 = utf8ToBase64(JSON.stringify(payload, null, 2));
+                await githubPutFile(cfg, "site-data.json", jsonBase64, "Atualização via Painel Andrade Estética");
+
+                siteData = mergeSiteData(payload);
+                draftData = deepClone(siteData);
+                try { localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(siteData)); } catch {}
+                renderSite(siteData);
+                if (statusText) statusText.textContent = "Publicado no site oficial!";
+                showToast("Site oficial atualizado com sucesso! (Aguarde ~30s no GitHub Pages)");
+            } catch (err) {
+                if (statusText) statusText.textContent = "Erro ao publicar";
+                showToast(`Falha ao publicar: ${err.message}`, "error");
+            }
+        }
+
+        // ===================================================================== //
+        // 9. INICIALIZAÇÃO GERAL (Scroll 60fps, Menus e Eventos do Painel)      //
+        // ===================================================================== //
+        document.addEventListener("DOMContentLoaded", function() {
+            loadInitialData();
+
+            const header = document.getElementById("main-header");
+            const logoText = document.getElementById("logo-text");
+            const logoImg = document.getElementById("logo-img");
+            const parallaxImg = document.getElementById("parallax-img");
+            const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+            const mobileMenu = document.getElementById("mobile-menu");
 
             let ticking = false;
-            let isHeaderWhite = false; // Controle de estado para não repetir código
+            let isHeaderWhite = false;
             let lastScrollY = window.scrollY;
 
-            window.addEventListener('scroll', () => {
+            window.addEventListener("load", recalcParallaxMetrics);
+            window.addEventListener("resize", recalcParallaxMetrics, { passive: true });
+
+            // Scroll ultra-leve: ZERO getBoundingClientRect() durante a rolagem!
+            window.addEventListener("scroll", () => {
                 lastScrollY = window.scrollY;
-                
                 if (!ticking) {
                     window.requestAnimationFrame(() => {
-                        
-                        // 1. LÓGICA DO CABEÇALHO (Agora só executa se precisar mudar)
+                        // 1. Cabeçalho
                         if (lastScrollY > 50 && !isHeaderWhite) {
-                            header.classList.add('py-3', 'bg-white/95', 'shadow-md', 'border-brand-nude/50');
-                            header.classList.remove('py-6', 'bg-transparent', 'border-transparent');
-                            logoText.classList.add('hidden');
-                            logoImg.classList.remove('hidden');
+                            header.classList.add("py-3", "bg-white/95", "shadow-md", "border-brand-nude/50");
+                            header.classList.remove("py-6", "bg-transparent", "border-transparent");
+                            logoText.classList.add("hidden");
+                            logoImg.classList.remove("hidden");
                             isHeaderWhite = true;
                         } else if (lastScrollY <= 50 && isHeaderWhite) {
-                            header.classList.remove('py-3', 'bg-white/95', 'shadow-md', 'border-brand-nude/50');
-                            header.classList.add('py-6', 'bg-transparent', 'border-transparent');
-                            logoText.classList.remove('hidden');
-                            logoImg.classList.add('hidden');
+                            header.classList.remove("py-3", "bg-white/95", "shadow-md", "border-brand-nude/50");
+                            header.classList.add("py-6", "bg-transparent", "border-transparent");
+                            logoText.classList.remove("hidden");
+                            logoImg.classList.add("hidden");
                             isHeaderWhite = false;
                         }
 
-                        // 2. LÓGICA DO PARALLAX (Checagem de Visibilidade + Cache)
-                        if (parallaxSection && parallaxImg) {
-                            const rect = parallaxSection.getBoundingClientRect();
-                            
-                            // SÓ FAZ O CÁLCULO SE A IMAGEM ESTIVER NA TELA DO CELULAR
-                            if (rect.top <= window.innerHeight && rect.bottom >= 0) {
-                                // O multiplicador 0.15 controla a velocidade do efeito
-                                const yPos = (rect.top - window.innerHeight) * 0.15;
-                                parallaxImg.style.transform = `translate3d(0, ${yPos}px, 0)`;
+                        // 2. Parallax GPU por aritmética pura (60/120fps constantes no mobile)
+                        if (parallaxImg && parallaxHeightCached > 0) {
+                            const viewBottom = lastScrollY + windowHeightCached;
+                            const sectionBottom = parallaxTopCached + parallaxHeightCached;
+                            if (viewBottom >= parallaxTopCached && lastScrollY <= sectionBottom) {
+                                const progress = (viewBottom - parallaxTopCached) / (windowHeightCached + parallaxHeightCached);
+                                const offsetPx = (progress - 0.5) * (parallaxHeightCached * 0.34);
+                                parallaxImg.style.transform = `translate3d(0, ${offsetPx.toFixed(1)}px, 0)`;
                             }
                         }
-                        
                         ticking = false;
                     });
                     ticking = true;
                 }
-            }, { passive: true }); // passive: true liberta o scroll nativo do celular
+            }, { passive: true });
 
-            // Controle do Menu Mobile usando o cache
-            if(mobileMenuBtn && mobileMenu) {
-                mobileMenuBtn.addEventListener('click', () => {
-                    mobileMenu.classList.toggle('hidden');
-                });
-            }
-            if(mobileLinks) {
-                mobileLinks.forEach(link => {
-                    link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-                });
+            // Menu Mobile
+            mobileMenuBtn.addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
+            document.querySelectorAll(".mobile-link").forEach(link => {
+                link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+            });
+
+            // Acesso ao Painel (Cadeado no rodapé ou URL #admin / ?admin)
+            document.getElementById("open-admin-trigger").addEventListener("click", openLoginModal);
+            document.getElementById("close-login-btn").addEventListener("click", () => {
+                document.getElementById("admin-login-modal").classList.add("hidden");
+            });
+
+            document.getElementById("admin-login-form").addEventListener("submit", (e) => {
+                e.preventDefault();
+                const typed = document.getElementById("admin-password-input").value.trim();
+                if (typed === (siteData.adminPassword || "carol2026")) {
+                    openAdminPanel();
+                } else {
+                    document.getElementById("admin-login-error").classList.remove("hidden");
+                }
+            });
+
+            document.getElementById("close-admin-btn").addEventListener("click", closeAdminPanel);
+
+            // Troca de abas do Painel
+            document.querySelectorAll(".admin-tab-btn").forEach(btn => {
+                btn.addEventListener("click", () => switchAdminTab(btn.dataset.tab));
+            });
+
+            // Salvar e Visualizar na Hora (Local Preview)
+            document.getElementById("admin-preview-save-btn").addEventListener("click", () => {
+                siteData = mergeSiteData(draftData);
+                try {
+                    localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(siteData));
+                    renderSite(siteData);
+                    document.getElementById("admin-status-text").textContent = "Alterações aplicadas na tela!";
+                    showToast("Salvo! Feche o painel para conferir no site.");
+                } catch (err) {
+                    renderSite(siteData);
+                    showToast("Visualização atualizada! Para fotos muito grandes, publique no GitHub.", "info");
+                }
+            });
+
+            // Atalho rápido de publicação no rodapé do painel
+            document.getElementById("admin-publish-github-quick").addEventListener("click", publishToGitHub);
+
+            // Modal de confirmação customizado
+            document.getElementById("confirm-cancel-btn").addEventListener("click", () => {
+                document.getElementById("custom-confirm-modal").classList.add("hidden");
+                confirmCallback = null;
+            });
+            document.getElementById("confirm-ok-btn").addEventListener("click", () => {
+                document.getElementById("custom-confirm-modal").classList.add("hidden");
+                if (typeof confirmCallback === "function") confirmCallback();
+                confirmCallback = null;
+            });
+
+            // Abertura direta por link secreto (#admin ou ?admin)
+            if (window.location.hash === "#admin" || new URLSearchParams(window.location.search).has("admin")) {
+                setTimeout(openLoginModal, 350);
             }
         });
     </script>
