@@ -138,7 +138,7 @@
     }
   ],
   "laser": {
-    "ativo": false,
+    "ativo": true,
     "menuLabel": "Laser",
     "badge": "Novidade",
     "eyebrow": "Alta Tecnologia & Conforto",
@@ -149,7 +149,7 @@
       "Elimina pelos encravados e melhora a textura da pele",
       "Protocolos personalizados para áreas faciais e corporais"
     ],
-    "foto": "https://i.imgur.com/gM5CSZL.jpg",
+    "foto": "./uploads/img-1797209861951-5797.jpg",
     "botaoTexto": "Agendar Avaliação a Laser",
     "whatsappMsg": "Olá! Vi a novidade de *Depilação a Laser* no site e gostaria de saber mais sobre valores e horários."
   },
