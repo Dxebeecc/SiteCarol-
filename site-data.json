@@ -9,7 +9,8 @@
     "instagramUrl": "https://instagram.com/andrade_estetica",
     "logoUrl": "https://i.imgur.com/AhNe8Vd.png",
     "pagamentos": [
-      "teste"
+      "Dinheiro,",
+      "Pix/Débito e Crédito"
     ],
     "horarios": [
       "Seg a Sex: 09:00 - 18:00",
@@ -153,7 +154,7 @@
     "whatsappMsg": "Olá! Vi a novidade de *Depilação a Laser* no site e gostaria de saber mais sobre valores e horários."
   },
   "depoimentos": {
-    "ativo": false,
+    "ativo": true,
     "titulo": "O que dizem as clientes",
     "itens": [
       {
@@ -180,7 +181,7 @@
     ]
   },
   "faq": {
-    "ativo": false,
+    "ativo": true,
     "titulo": "Perguntas Frequentes",
     "itens": [
       {
