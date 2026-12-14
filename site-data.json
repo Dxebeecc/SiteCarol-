@@ -138,7 +138,7 @@
     }
   ],
   "laser": {
-    "ativo": true,
+    "ativo": false,
     "menuLabel": "Laser",
     "badge": "Novidade",
     "eyebrow": "Alta Tecnologia & Conforto",
@@ -154,7 +154,7 @@
     "whatsappMsg": "Olá! Vi a novidade de *Depilação a Laser* no site e gostaria de saber mais sobre valores e horários."
   },
   "depoimentos": {
-    "ativo": true,
+    "ativo": false,
     "titulo": "O que dizem as clientes",
     "itens": [
       {
@@ -181,7 +181,7 @@
     ]
   },
   "faq": {
-    "ativo": true,
+    "ativo": false,
     "titulo": "Perguntas Frequentes",
     "itens": [
       {
